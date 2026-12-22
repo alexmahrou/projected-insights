@@ -4,7 +4,7 @@
   "station_name": "070E27305RWS1RHS at N Pecos St",
   "source": "Iowa Environmental Mesonet RWIS archive (NOAA MADIS source)",
   "station_url": "https://mesonet.agron.iastate.edu/sites/site.php?network=CO_RWIS&station=CO220",
-  "download_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/rwis.py?network=CO_RWIS&stations=CO220&year1=2025&month1=6&day1=25&hour1=23&minute1=0&year2=2025&month2=6&day2=26&hour2=3&minute2=0&tz=Etc%2FUTC&what=txt&delim=comma&gis=no&vars=tmpf&vars=tfs0_text&vars=tfs1_text",
+  "download_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/rwis.py?network=CO_RWIS&stations=CO220&year1=2025&month1=6&day1=25&hour1=23&minute1=0&year2=2025&month2=6&day2=26&hour2=18&minute2=0&tz=Etc%2FUTC&what=txt&delim=comma&gis=no&vars=tmpf&vars=tfs0_text&vars=tfs1_text",
   "observations": [
     {
       "utc": "2025-06-25T23:06:00Z",
@@ -13,12 +13,12 @@
     },
     {
       "utc": "2025-06-25T23:17:00Z",
-      "temperature_f": 83.3,
+      "temperature_f": 83.29999,
       "pavement_status": "Dry"
     },
     {
       "utc": "2025-06-25T23:37:00Z",
-      "temperature_f": 83.12,
+      "temperature_f": 83.11998,
       "pavement_status": "Dry"
     },
     {
@@ -28,7 +28,7 @@
     },
     {
       "utc": "2025-06-26T00:18:00Z",
-      "temperature_f": 81.86,
+      "temperature_f": 81.86001,
       "pavement_status": "Dry"
     },
     {
@@ -38,52 +38,52 @@
     },
     {
       "utc": "2025-06-26T00:38:00Z",
-      "temperature_f": 81.5,
+      "temperature_f": 81.49999,
       "pavement_status": "Dry"
     },
     {
       "utc": "2025-06-26T00:48:00Z",
-      "temperature_f": 80.06,
+      "temperature_f": 80.06001,
       "pavement_status": "Dry"
     },
     {
       "utc": "2025-06-26T00:59:00Z",
-      "temperature_f": 79.16,
+      "temperature_f": 79.16001,
       "pavement_status": "Dry"
     },
     {
       "utc": "2025-06-26T01:09:00Z",
-      "temperature_f": 78.62,
+      "temperature_f": 78.61998,
       "pavement_status": "Dry"
     },
     {
       "utc": "2025-06-26T01:19:00Z",
-      "temperature_f": 77.54,
+      "temperature_f": 77.54002,
       "pavement_status": "Dry"
     },
     {
       "utc": "2025-06-26T01:29:00Z",
-      "temperature_f": 76.82,
+      "temperature_f": 76.81998,
       "pavement_status": "Dry"
     },
     {
       "utc": "2025-06-26T01:39:00Z",
-      "temperature_f": 76.46,
+      "temperature_f": 76.460014,
       "pavement_status": "Dry"
     },
     {
       "utc": "2025-06-26T01:50:00Z",
-      "temperature_f": 72.5,
+      "temperature_f": 72.49999,
       "pavement_status": "Dry"
     },
     {
       "utc": "2025-06-26T02:10:00Z",
-      "temperature_f": 53.24,
+      "temperature_f": 53.24002,
       "pavement_status": "Wet"
     },
     {
       "utc": "2025-06-26T02:20:00Z",
-      "temperature_f": 55.22,
+      "temperature_f": 55.21998,
       "pavement_status": null
     },
     {
@@ -95,11 +95,382 @@
       "utc": "2025-06-26T02:51:00Z",
       "temperature_f": 58.28,
       "pavement_status": null
+    },
+    {
+      "utc": "2025-06-26T03:01:00Z",
+      "temperature_f": 60.08,
+      "pavement_status": "Wet"
+    },
+    {
+      "utc": "2025-06-26T03:11:00Z",
+      "temperature_f": 59.71998,
+      "pavement_status": "Wet"
+    },
+    {
+      "utc": "2025-06-26T03:21:00Z",
+      "temperature_f": 60.08,
+      "pavement_status": null
+    },
+    {
+      "utc": "2025-06-26T03:32:00Z",
+      "temperature_f": 59.89999,
+      "pavement_status": "Wet"
+    },
+    {
+      "utc": "2025-06-26T03:42:00Z",
+      "temperature_f": 60.08,
+      "pavement_status": "Wet"
+    },
+    {
+      "utc": "2025-06-26T04:02:00Z",
+      "temperature_f": 59.71998,
+      "pavement_status": "Wet"
+    },
+    {
+      "utc": "2025-06-26T04:12:00Z",
+      "temperature_f": 59.71998,
+      "pavement_status": "Wet"
+    },
+    {
+      "utc": "2025-06-26T04:23:00Z",
+      "temperature_f": 60.08,
+      "pavement_status": "Wet"
+    },
+    {
+      "utc": "2025-06-26T04:43:00Z",
+      "temperature_f": 58.99999,
+      "pavement_status": "Wet"
+    },
+    {
+      "utc": "2025-06-26T05:03:00Z",
+      "temperature_f": 59.360012,
+      "pavement_status": "Moist"
+    },
+    {
+      "utc": "2025-06-26T05:14:00Z",
+      "temperature_f": 58.99999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T05:54:00Z",
+      "temperature_f": 58.99999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T06:05:00Z",
+      "temperature_f": 58.46001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T06:15:00Z",
+      "temperature_f": 58.28,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T06:25:00Z",
+      "temperature_f": 58.09999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T06:35:00Z",
+      "temperature_f": 58.09999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T07:06:00Z",
+      "temperature_f": 58.46001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T07:16:00Z",
+      "temperature_f": 57.74002,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T07:26:00Z",
+      "temperature_f": 58.09999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T07:47:00Z",
+      "temperature_f": 58.46001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T07:57:00Z",
+      "temperature_f": 58.640022,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T08:07:00Z",
+      "temperature_f": 58.46001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T08:17:00Z",
+      "temperature_f": 58.640022,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T08:38:00Z",
+      "temperature_f": 58.46001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T08:48:00Z",
+      "temperature_f": 58.46001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T08:58:00Z",
+      "temperature_f": 58.640022,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T09:08:00Z",
+      "temperature_f": 58.819977,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T09:18:00Z",
+      "temperature_f": 58.46001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T09:29:00Z",
+      "temperature_f": 58.28,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T09:39:00Z",
+      "temperature_f": 58.09999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T09:49:00Z",
+      "temperature_f": 57.91998,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T09:59:00Z",
+      "temperature_f": 58.09999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T10:09:00Z",
+      "temperature_f": 58.09999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T10:20:00Z",
+      "temperature_f": 57.560013,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T10:30:00Z",
+      "temperature_f": 58.09999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T10:40:00Z",
+      "temperature_f": 57.91998,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T10:50:00Z",
+      "temperature_f": 56.840023,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T11:00:00Z",
+      "temperature_f": 56.48,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T11:11:00Z",
+      "temperature_f": 56.299988,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T11:21:00Z",
+      "temperature_f": 56.299988,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T11:31:00Z",
+      "temperature_f": 56.66001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T11:41:00Z",
+      "temperature_f": 55.94002,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T11:51:00Z",
+      "temperature_f": 56.299988,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T12:02:00Z",
+      "temperature_f": 56.48,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T12:12:00Z",
+      "temperature_f": 57.19999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T12:22:00Z",
+      "temperature_f": 57.91998,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T12:32:00Z",
+      "temperature_f": 58.640022,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T12:42:00Z",
+      "temperature_f": 59.89999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T12:53:00Z",
+      "temperature_f": 60.799988,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T13:03:00Z",
+      "temperature_f": 62.41998,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T13:13:00Z",
+      "temperature_f": 62.96001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T13:33:00Z",
+      "temperature_f": 64.940025,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T13:44:00Z",
+      "temperature_f": 65.84002,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T13:54:00Z",
+      "temperature_f": 66.56001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T14:04:00Z",
+      "temperature_f": 67.28,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T14:14:00Z",
+      "temperature_f": 66.74002,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T14:24:00Z",
+      "temperature_f": 66.919975,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T14:35:00Z",
+      "temperature_f": 67.28,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T14:45:00Z",
+      "temperature_f": 67.64002,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T15:15:00Z",
+      "temperature_f": 70.16001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T15:26:00Z",
+      "temperature_f": 71.419975,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T15:36:00Z",
+      "temperature_f": 72.31998,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T15:46:00Z",
+      "temperature_f": 72.68,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T15:56:00Z",
+      "temperature_f": 73.76001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T16:17:00Z",
+      "temperature_f": 75.01998,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T16:27:00Z",
+      "temperature_f": 74.11998,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T16:37:00Z",
+      "temperature_f": 74.66001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T16:47:00Z",
+      "temperature_f": 76.28,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T16:57:00Z",
+      "temperature_f": 76.99999,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T17:08:00Z",
+      "temperature_f": 78.26001,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T17:18:00Z",
+      "temperature_f": 77.71998,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T17:38:00Z",
+      "temperature_f": 79.34002,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T17:48:00Z",
+      "temperature_f": 80.419975,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T17:59:00Z",
+      "temperature_f": 81.49999,
+      "pavement_status": "Dry"
     }
   ],
   "raw_rows": 21,
   "duplicate_timestamps_omitted": 3,
   "raw_csv_sha256": "699c06dd87ce4d028b15ad06286a04b9c79c0814431d4b83eefbd5523d67350b",
   "sensor": "tfs0_text road surface condition; tmpf air temperature F",
-  "limits": "Point observation, location proxy; not surveyed water depth or flood footprint. No interpolation across missing readings. No observation between 19:50 and 20:10 MDT; status wet first observed 20:10."
+  "limits": "Point observation, location proxy; not surveyed water depth or flood footprint. No interpolation across missing readings. No observation between 19:50 and 20:10 MDT; status wet first observed 20:10.",
+  "limitation": "Nominal mapped sensor outside mainline mask; dry measurement not proof of lane clearance."
 }

@@ -30,16 +30,9 @@ class WeatherTests(unittest.TestCase):
         g=c.get('/api/weather/grid').json
         self.assertGreater(g['measured_cells'],10000)
         self.assertGreater(g['inlets_in_grid'],0)
-        self.assertEqual(c.get('/api/weather/run/nope').status_code,404)
-        import base64
         for scenario in ('blocked','limited','open'):
-            r=c.get('/api/weather/run/'+scenario).json
-            self.assertEqual(len(r['stats']),61)
-            self.assertLess(abs(r['mass_balance_residual_ft3']),0.001)
-            self.assertEqual(len(gzip.decompress(base64.b64decode(r['frames_b64']))),61*g['nx']*g['ny']*2)
-            self.assertTrue(all(v['stored_ft3']>=0 for v in r['stats']))
-            event=next(v for v in r['stats'] if v['utc']=='2025-06-26T02:00:00Z')
-            self.assertGreater(event['road_max_ft'],0)
+            self.assertEqual(c.get('/api/weather/run/'+scenario).status_code,410)
+        self.assertEqual(c.get('/api/weather/benchmark/run/hec-native-open').status_code,200)
 class SkylineTests(unittest.TestCase):
     def test_skyline_alignment(self):
         import hashlib,io
@@ -56,8 +49,8 @@ class SkylineTests(unittest.TestCase):
         self.assertEqual(r.status_code,200)
         self.assertEqual(hashlib.sha256(r.data).hexdigest(),m['sprite_sha256'])
         self.assertEqual(Image.open(io.BytesIO(r.data)).size,(3200,2408))
-        run=c.get('/api/weather/run/limited').get_json()
-        self.assertEqual([f['model_utc'] for f in m['frames']],[f['utc'] for f in run['stats']])
+        run=c.get('/api/weather/benchmark/run/hec-native-open').get_json()
+        self.assertEqual([f['model_utc'] for f in m['frames']],[f['utc'] for f in run['stats'][:61]])
 class RadarLoopTests(unittest.TestCase):
     def test_radar_sampling(self):
         import hashlib,io
@@ -76,8 +69,8 @@ class RadarLoopTests(unittest.TestCase):
         self.assertEqual(r.status_code,200)
         self.assertEqual(hashlib.sha256(r.data).hexdigest(),m['sprite_sha256'])
         self.assertEqual(Image.open(io.BytesIO(r.data)).size,(2400,1800))
-        run=c.get('/api/weather/run/limited').get_json()
-        for stat in run['stats']:
+        run=c.get('/api/weather/benchmark/run/hec-native-open').get_json()
+        for stat in run['stats'][:61]:
             f=max(x['utc'] for x in frames if x['utc']<=stat['utc'])
             lag=(datetime.fromisoformat(stat['utc'])-datetime.fromisoformat(f)).total_seconds()
             self.assertGreaterEqual(lag,0)
@@ -86,18 +79,7 @@ class DecisionEndpointTests(unittest.TestCase):
     def test_persisted_comparison(self):
         c=app.app.test_client()
         q=c.get('/api/weather/decision')
-        self.assertEqual(q.status_code,200,q.get_json())
-        d=q.get_json()
-        self.assertEqual(d['event_index'],29)
-        self.assertEqual(d['scenario_order'],['blocked','limited','open'])
-        self.assertGreater(len(d['shortlist']['features']),0)
-        self.assertEqual(d['shortlist']['features'][0]['properties']['rank'],1)
-        for feat in d['shortlist']['features']:
-            lon,lat=feat['geometry']['coordinates']
-            self.assertTrue(-105.02<lon<-105.0 and 39.77<lat<39.80)
-            p=feat['properties']
-            self.assertLessEqual(p['inferred_exposed_cells'],p['exposed_cells_any_scenario'])
-            self.assertEqual(len(p['limited']['frame_depth_ft']),61)
+        self.assertEqual(q.status_code,410,q.get_json())
 class RegionalContextTests(unittest.TestCase):
     def test_context_contract(self):
         import base64

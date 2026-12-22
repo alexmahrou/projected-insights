@@ -184,67 +184,16 @@ def weather_rain():
     return send_file(FIXTURES/'weather-rain.json',mimetype='application/json')
 @app.get("/api/weather/run/<scenario>")
 def weather_run(scenario):
-    if scenario not in ('blocked','limited','open'):
-        return jsonify(error="Unknown scenario"),404
-    path=FIXTURES/f'weather-{scenario}.json'
-    if not path.exists():return jsonify(error="Replay not ready"),503
-    snapshot=json.loads(path.read_text())
-    uri=os.getenv("DATABASE_URL")
-    if uri:
-        try:
-            import psycopg
-            with psycopg.connect(uri,connect_timeout=3) as conn:
-                with conn.cursor() as c:
-                    c.execute("""
-                    SELECT payload FROM weather_runs WHERE scenario=%s AND payload->>'solver_version'=%s
-                      AND payload->>'grid_sha256'=%s AND payload->>'rain_sha256'=%s
-                    ORDER BY (payload->>'runner'='Render Workflows') DESC, created_at DESC LIMIT 1
-                    """,(scenario,snapshot["solver_version"],snapshot["grid_sha256"],snapshot["rain_sha256"]))
-                    row=c.fetchone()
-                    if row:
-                        result=row[0]
-                        # Preserve independent build timestep check for the same solver and input hashes.
-                        if snapshot.get('convergence') and not result.get('convergence'):
-                            result['convergence']=snapshot['convergence']
-                            result['convergence']['source']='Identical-input build refinement test'
-                        return jsonify(result)
-        except Exception: app.logger.warning('Run registry not available; using build-generated snapshot')
-    snapshot['runner']='Render build snapshot'
-    return jsonify(snapshot)
+    return jsonify(error="Superseded terrain v1; use corrected benchmark replay"),410
+
 @app.get("/api/weather/decision")
 def weather_decision():
-    """Read-only screening from compatible persisted runs; does not launch jobs."""
-    import hashlib
-    from scripts.decision import decision, ORDER
-    try:
-        grid_path=FIXTURES/"weather-grid.npz"
-        grid=json.loads((FIXTURES/"weather-grid.json").read_text())
-        grid_hash=hashlib.sha256(grid_path.read_bytes()).hexdigest()
-        runs={}
-        for scenario in ORDER:
-            response=weather_run(scenario)
-            if not hasattr(response,"get_json"): raise ValueError("Scenario unavailable")
-            runs[scenario]=response.get_json()
-        with np.load(grid_path) as arrays:
-            output=decision(grid,runs,arrays,grid_hash)
-        return jsonify(output)
-    except Exception:
-        app.logger.exception("Inspection screening unavailable")
-        return jsonify(error="Comparable replay data unavailable; no inspection shortlist generated."),503
+    return jsonify(error="Superseded terrain v1 inspection ranking"),410
 
 @app.get("/api/weather/runs")
 def weather_runs():
-    out=[]
-    uri=os.getenv("DATABASE_URL")
-    if uri:
-        try:
-            import psycopg
-            with psycopg.connect(uri,connect_timeout=3) as conn:
-                with conn.cursor() as c:
-                    c.execute("SELECT run_key,scenario,created_at,payload->>'max_road_depth_ft',payload->>'runner' FROM weather_runs ORDER BY created_at DESC LIMIT 30")
-                    out=[dict(id=r[0],scenario=r[1],created_at=r[2].isoformat(),max_road_depth_ft=r[3],runner=r[4]) for r in c.fetchall()]
-        except Exception: app.logger.warning('Run registry not available')
-    return jsonify(out)
+    return jsonify(runs=[],note="Legacy database runs superseded by corrected terrain v2; see benchmark catalog")
+
 from scripts.benchmark_api import register_benchmark_routes
 register_benchmark_routes(app)
 if __name__=="__main__":

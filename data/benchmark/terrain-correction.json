@@ -1,0 +1,94 @@
+{
+  "source": "8 verified INSIGHTS June 13 2025 tiles",
+  "approach_profiles_ft": [
+    [
+      5227.795,
+      5227.35,
+      5226.93,
+      5226.54,
+      5226.28,
+      5226.08,
+      5227.83,
+      5227.54,
+      5227.17,
+      5226.79,
+      5226.400000000001,
+      5226.05,
+      5225.68,
+      5225.31
+    ],
+    [
+      5227.78,
+      5227.32,
+      5226.91,
+      5226.41,
+      5226.05,
+      5225.7,
+      5225.42,
+      5227.51,
+      5227.18,
+      5226.84,
+      5226.47,
+      5226.0650000000005,
+      5225.6900000000005,
+      5225.29
+    ]
+  ],
+  "offset_centers_ft": [
+    -39.0,
+    -33.0,
+    -27.0,
+    -21.0,
+    -15.0,
+    -9.0,
+    -3.0,
+    3.0,
+    9.0,
+    15.0,
+    21.0,
+    27.0,
+    33.0,
+    39.0
+  ],
+  "classification_threshold_ft": 5240.125,
+  "native_coordinate_corridor_ft": [
+    665,
+    735
+  ],
+  "results": {
+    "native": {
+      "repair_cells": 54,
+      "measured_lower_cells": 2,
+      "interpolated_cells": 52,
+      "changed_cells": 54,
+      "bridge_minmax_ft": [
+        5224.830078125,
+        5227.791015625
+      ],
+      "original_bridge_minmax_ft": [
+        5225.0498046875,
+        5252.56005859375
+      ],
+      "outside_mask_unchanged": true,
+      "source_sha256": "6536942c3e831e92f8316fce120795bdda90d423a2c24fe7b1f5516404898eb8",
+      "corrected_sha256": "9ce93c031535618515431ca3d728f4ea5762a3f8ab6271de75b00ee73bd5ff3c"
+    },
+    "candidate": {
+      "repair_cells": 45,
+      "measured_lower_cells": 0,
+      "interpolated_cells": 45,
+      "changed_cells": 45,
+      "bridge_minmax_ft": [
+        5227.30029296875,
+        5229.73828125
+      ],
+      "original_bridge_minmax_ft": [
+        5227.30029296875,
+        5254.91015625
+      ],
+      "outside_mask_unchanged": true,
+      "source_sha256": "d807d90e9a4c6582c63480cd2fdcccaee94b004b1d395ec450581597ac5bc24c",
+      "corrected_sha256": "2e304f96832801b0c7eca5b91faed906a57c37d64649b8514a909ef2d89dcac2"
+    }
+  }
+}
