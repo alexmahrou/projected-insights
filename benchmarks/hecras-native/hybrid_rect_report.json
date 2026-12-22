@@ -1,0 +1,24 @@
+{
+  "native": {
+    "area_sqft": 1472000.0,
+    "internal_old_fill_cells": 1283,
+    "guard_old_fill_cells": 0,
+    "inside_cells": 14720,
+    "source_valid_cells": 13437,
+    "min_ft": 5224.47021484375,
+    "max_ft": 5266.18994140625,
+    "old_data_acquisition": "2020-2021",
+    "old_data_source_alignment": "inverse candidate transform"
+  },
+  "candidate": {
+    "area_sqft": 1472000.0,
+    "internal_old_fill_cells": 1255,
+    "guard_old_fill_cells": 0,
+    "inside_cells": 14720,
+    "source_valid_cells": 13465,
+    "min_ft": 5226.75,
+    "max_ft": 5268.35009765625,
+    "old_data_acquisition": "2020-2021",
+    "old_data_source_alignment": "published NAD83(2011) UTM13 and NAVD88"
+  }
+}

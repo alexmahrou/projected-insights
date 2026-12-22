@@ -1,0 +1,21 @@
+{
+  "engine_version": "7.0.2",
+  "source": "Native Windows HEC-RAS precompute; Linux run not yet executed",
+  "files": [
+    {
+      "name": "Pecos_candidate_padded_rect_20ft.p01.tmp.hdf",
+      "size": 1227634,
+      "sha256": "8bdb363f01f27aa920317c600d1e484c97358c845cf8becc623f3ccf2e07d716"
+    },
+    {
+      "name": "Pecos_candidate_padded_rect_20ft.b01",
+      "size": 2713,
+      "sha256": "ca363d0f55dec58a302f83ef3192cd64f6f0ed3bd9c765b805404e72f89a1095"
+    },
+    {
+      "name": "Pecos_candidate_padded_rect_20ft.x01",
+      "size": 2205,
+      "sha256": "b993379720dda5863624d090ffce528bb875ce127192a01438ef1fc8153c000c"
+    }
+  ]
+}

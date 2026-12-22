@@ -1,0 +1,43 @@
+{
+  "mode": "native",
+  "engine": "HEC-RAS 7.0.2",
+  "actual_cells": 3680,
+  "ghost_cells": 252,
+  "frames": 62,
+  "final_native_rain_inches_minmax": [
+    1.150499939918518,
+    1.150499939918518
+  ],
+  "volume_error_pct": 0.1521,
+  "event": {
+    "utc": "26JUN2025 02:00:00",
+    "max_mainline_depth_ft": 1.3193359375,
+    "lon": -105.00660438002528,
+    "lat": 39.78332718080359,
+    "provenance_class": 1,
+    "cell_wse_ft": 5226.369140625,
+    "terrain_ft": 5225.0498046875,
+    "mainline_area_ge_1ft_sqft": 600
+  },
+  "peak": {
+    "utc": "26JUN2025 03:02:00",
+    "max_mainline_depth_ft": 4.26318359375,
+    "lon": -105.00660438002528,
+    "lat": 39.78332718080359,
+    "provenance_class": 1,
+    "cell_wse_ft": 5229.31298828125,
+    "terrain_ft": 5225.0498046875,
+    "mainline_area_ge_1ft_sqft": 15200
+  },
+  "final": {
+    "utc": "26JUN2025 03:02:00",
+    "max_mainline_depth_ft": 4.26318359375,
+    "lon": -105.00660438002528,
+    "lat": 39.78332718080359,
+    "provenance_class": 1,
+    "cell_wse_ft": 5229.31298828125,
+    "terrain_ft": 5225.0498046875,
+    "mainline_area_ge_1ft_sqft": 15200
+  },
+  "method": "Native cell water-surface elevations sampled on the 10-ft terrain, subtract ground, clip dry cells; nearest computational cell, not HEC native subgrid depth map. Raw rain, uniform n=.025, no infiltration/drains; not calibrated."
+}
