@@ -12,7 +12,7 @@ new ResizeObserver(resize).observe(stage);resize();
 function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
 function clear(){for(const g of groups){scene.remove(g);g.geometry.dispose();g.material.dispose()}groups=[];clearMeasure();clearCandidate();clearStory()}
 function clearMeasure(){picks=[];if(line){scene.remove(line);line.geometry.dispose();line.material.dispose();line=null}}
-function view(mode){if(!box)return;const c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());let d=Math.max(sz.x,sz.z,sz.y,10);controls.target.copy(c);const offsets={iso:[.75,.7,.85],top:[.001,1.4,.001],low:[.65,.06,.85]};camera.position.copy(c).add(new THREE.Vector3(...offsets[mode]).multiplyScalar(d*1.12));controls.update()}
+function view(mode){if(!box)return;const c=box.getCenter(new THREE.Vector3()),sz=box.getSize(new THREE.Vector3());let d=Math.max(sz.x,sz.z,sz.y,10);let isWeather=meta?.mode==='weather_twin';if(isWeather){if(mode==='top')c.z+=d*.09;else if(mode==='iso')c.y-=d*.07}controls.target.copy(c);const offsets={iso:[.75,.7,.85],top:[0,isWeather?1.05:1.4,.001],low:[.65,.06,.85]};camera.position.copy(c).add(new THREE.Vector3(...offsets[mode]).multiplyScalar(d*(isWeather?.91:1.12)));controls.update()}
 const f=n=>new Intl.NumberFormat('en-US').format(n);
 async function api(url){const r=await fetch(url);if(!r.ok){let d=await r.json().catch(()=>({}));throw Error(d.error||'Data source unavailable')}return r}
 async function load(i){const k=++loadSeq;loaded=false;status.textContent='Decoding actual public LiDAR tile…';$('#tiles').disabled=true;
