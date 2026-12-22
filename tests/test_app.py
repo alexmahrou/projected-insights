@@ -68,6 +68,23 @@ class RwisTests(unittest.TestCase):
             self.assertEqual(samples['2025-06-26T02:10:00Z']['pavement_status'],'Wet')
             self.assertNotIn('2025-06-26T02:00:00Z',samples)
 class ImageryTests(unittest.TestCase):
+    def test_regional_orthophoto_contract(self):
+        import hashlib
+        from PIL import Image
+        import io
+        c=app.app.test_client()
+        with c.get('/api/weather/regional-ortho-info') as r:
+            self.assertEqual(r.status_code,200)
+            m=r.json
+            if not m.get('available'):self.skipTest('Optional regional orthophoto unavailable')
+            self.assertEqual(m['epsg'],6430)
+            self.assertEqual(m['bbox'],[3135000,1160900,3142600,1167500])
+            self.assertEqual(m['coverage_fraction'],1.0)
+            self.assertEqual(m['pixel_size_ft_us'],4)
+        with c.get('/api/weather/regional-ortho') as r:
+            self.assertEqual(r.status_code,200)
+            self.assertEqual(hashlib.sha256(r.data).hexdigest(),m['jpeg_sha256'])
+            self.assertEqual(Image.open(io.BytesIO(r.data)).size,(1900,1650))
     def test_orthophoto_contract(self):
         import hashlib
         c=app.app.test_client()

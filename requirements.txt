@@ -11,3 +11,4 @@ pmtiles==3.8.2
 mapbox-vector-tile==2.3.0
 shapely==2.2.0
 tifffile==2026.12.12
+Pillow==13.0.0

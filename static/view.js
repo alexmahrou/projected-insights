@@ -75,8 +75,8 @@ let d='',pen=false;for(const r of m.profile){if(r.median===null){pen=false;conti
 }
 
 
-let W=null, water=null,inletLayer=null,pipeLayer=null,gapLayer=null,surfaceLayer=null,orthoLayer=null,orthoTexture=null,cameraMarkers=null,contextMeshes=null, timer=null,runSeq=0;
-function clearWeather(){runSeq++;clearInterval(timer);timer=null;for(const obj of [water,inletLayer,pipeLayer,gapLayer,surfaceLayer,orthoLayer,cameraMarkers,...(contextMeshes?Object.values(contextMeshes):[])])if(obj){scene.remove(obj);obj.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}orthoTexture?.dispose();orthoTexture=null;water=inletLayer=pipeLayer=gapLayer=surfaceLayer=orthoLayer=cameraMarkers=null;contextMeshes=null;W=null;$('#weatherControls').hidden=true;$('#weatherTimeline').hidden=true;stage.classList.remove('weather-active')}
+let W=null, water=null,inletLayer=null,pipeLayer=null,gapLayer=null,surfaceLayer=null,orthoLayer=null,orthoTexture=null,cameraMarkers=null,contextMeshes=null,regionalTexture=null, timer=null,runSeq=0;
+function clearWeather(){runSeq++;clearInterval(timer);timer=null;for(const obj of [water,inletLayer,pipeLayer,gapLayer,surfaceLayer,orthoLayer,cameraMarkers,...(contextMeshes?Object.values(contextMeshes):[])])if(obj){scene.remove(obj);obj.traverse(o=>{o.geometry?.dispose();o.material?.dispose()})}orthoTexture?.dispose();orthoTexture=null;regionalTexture?.dispose();regionalTexture=null;water=inletLayer=pipeLayer=gapLayer=surfaceLayer=orthoLayer=cameraMarkers=null;contextMeshes=null;W=null;$('#weatherControls').hidden=true;$('#weatherTimeline').hidden=true;stage.classList.remove('weather-active')}
 async function unpack(s,type){let bytes=Uint8Array.from(atob(s),c=>c.charCodeAt(0));let stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));return new type(await new Response(stream).arrayBuffer())}
 function pointsLayer(p,clr,size){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));const ob=new THREE.Points(geo,new THREE.PointsMaterial({color:clr,size,sizeAttenuation:false,transparent:true,opacity:.95}));scene.add(ob);return ob}
 async function showWeather(m){$('#headline').textContent='I-70 / Pecos';$('#intro').textContent='Denver, CO · 25 June 2025';$('#layersTitle').textContent='LiDAR scene layers · sampled point counts';$('#weatherControls').hidden=false;$('#weatherTimeline').hidden=false;stage.classList.add('weather-active');$('#storyDesc').textContent='Independent NOAA event 1257160: about 1–2 ft standing water near the interchange, most lanes impassable. Time reported 20:00 MDT; approximate location and depth. Not used for model fitting. Survey acquired June 13.';
@@ -112,8 +112,8 @@ function buildCameras(){if(!W?.z||cameraMarkers)return;const {grid,z,meta}=W;cam
 async function loadRegionalContext(){const w=W;if(!w)return;const label=$('#contextStatus');label.textContent='Loading regional context…';
 try{const c=await(await api('/api/weather/context')).json();if(!c.available)throw Error('No regional snapshot');if(w!==W)return;const keys=['terrain','roof_mesh','wall_mesh','roads'];const arr=await Promise.all(keys.map(k=>unpack(c[k].positions_gzip_b64,Float32Array)));if(w!==W)return;
 function mesh(p,mat){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(p,3));geo.computeVertexNormals();const m=new THREE.Mesh(geo,mat);scene.add(m);return m}
-const base=new THREE.MeshLambertMaterial({color:'#536159',side:THREE.DoubleSide,transparent:false});const roof=new THREE.MeshLambertMaterial({color:'#8f9a95',side:THREE.DoubleSide});const wall=new THREE.MeshLambertMaterial({color:'#6f7b76',side:THREE.DoubleSide});const rd=new THREE.MeshBasicMaterial({color:'#a2a89a',side:THREE.DoubleSide,transparent:true,opacity:.9});
-contextMeshes={terrain:mesh(arr[0],base),roof:mesh(arr[1],roof),wall:mesh(arr[2],wall),roads:mesh(arr[3],rd)};function vis(){if(!contextMeshes)return;contextMeshes.terrain.visible=$('#contextGround').checked;contextMeshes.roof.visible=contextMeshes.wall.visible=$('#contextBuildings').checked;contextMeshes.roads.visible=$('#contextRoads').checked}for(let k of ['contextGround','contextBuildings','contextRoads'])$('#'+k).onchange=vis;vis();w.context=c;label.textContent=f(c.building_counts.roofparts_rendered)+' 2024 roof envelopes · '+f(c.road_features)+' Overture road segments (Dec 2026) · 40 ft DEM. Context only; not in solver.';
+const base=new THREE.MeshBasicMaterial({color:'#536159',side:THREE.DoubleSide,transparent:false});const roof=new THREE.MeshBasicMaterial({color:'#8f9a95',side:THREE.DoubleSide});const wall=new THREE.MeshLambertMaterial({color:'#6f7b76',side:THREE.DoubleSide});const rd=new THREE.MeshBasicMaterial({color:'#a2a89a',side:THREE.DoubleSide,transparent:true,opacity:.9});
+contextMeshes={terrain:mesh(arr[0],base),roof:mesh(arr[1],roof),wall:mesh(arr[2],wall),roads:mesh(arr[3],rd)};function vis(){if(!contextMeshes)return;contextMeshes.terrain.visible=$('#contextGround').checked;contextMeshes.roof.visible=contextMeshes.wall.visible=$('#contextBuildings').checked;contextMeshes.roads.visible=$('#contextRoads').checked}for(let k of ['contextGround','contextBuildings','contextRoads'])$('#'+k).onchange=vis;vis();w.context=c;loadRegionalImagery(w,c);label.textContent=f(c.building_counts.roofparts_rendered)+' 2024 roof envelopes · '+f(c.road_features)+' Overture road segments (Dec 2026) · 40 ft DEM. Context only; not in solver.';
 $('#contextView').disabled=false;$('#contextView').onclick=()=>{if(!W?.context)return;const [x0,y0,x1,y1]=c.extent_local,d=Math.max(x1-x0,y1-y0),target=new THREE.Vector3((x1+x0)/2,-d*.055,-(y1+y0)/2);controls.target.copy(target);camera.position.copy(target).add(new THREE.Vector3(d*.64,d*.66,d*.70));controls.update()};
 }catch(e){label.textContent='Regional context unavailable; all measured layers retained.'}}
 function renderFrame(){if(!W?.run)return;const {run,grid,z,frames}=W,i=+$('#weatherSlider').value,N=grid.nx*grid.ny,stat=run.stats[i],t=new Date(stat.utc);
@@ -134,3 +134,34 @@ el('path',{d:s.map((a,j)=>(j?'L':'M')+X(j)+','+Y(a.road_max_ft)).join(' '),fill:
 if(W.rwis){for(const obs of W.rwis.observations.filter(a=>['2025-06-26T01:50:00Z','2025-06-26T02:10:00Z'].includes(a.utc))){const j=s.findIndex(a=>a.utc===obs.utc);if(j>=0){const col=obs.pavement_status==='Wet'?'#42c9ff':'#e0e4af';el('line',{x1:X(j),x2:X(j),y1:100,y2:125,stroke:col,'stroke-width':2});el('text',{x:X(j)-4,y:98,fill:col,'font-size':9,'text-anchor':'end'},'RWIS '+obs.pavement_status)}}}el('line',{x1:X(i),x2:X(i),y1:23,y2:125,stroke:'#fff'});el('circle',{cx:X(i),cy:Y(s[i].road_max_ft),r:4,fill:'#39e4d3'});el('text',{x:45,y:140,fill:'#afc9c6','font-size':10},'19:02 MDT');el('text',{x:605,y:140,fill:'#afc9c6','font-size':10},'21:02 MDT');el('text',{x:450,y:16,fill:'#39e4d3','font-size':10},'Mainline depth · peak '+W.run.max_road_depth_ft.toFixed(2)+' ft');}
 try{const list=await(await api('/api/catalog')).json();const select=$('#tiles');select.replaceChildren();for(const a of list){const o=document.createElement('option');o.value=a.i;o.textContent=a.title||a.sortie+' · '+a.id+' · '+a.labels+' classes';select.append(o)}select.disabled=false;const first=list.find(a=>a.mode==='weather_twin')||list.find(a=>a.mode==='flood_screen')||list.find(a=>a.mode==='incident_baseline')||list[0];select.value=first.i;await load(first.i)}catch(e){status.textContent=e.message;$('#tiles').disabled=true}
 
+
+// Regional NAIP uses the same projected frame as the LiDAR and vector geometry.
+// Orthophotos describe top-down surfaces only: do not invent facade texture.
+async function loadRegionalImagery(w,c){
+ const toggle=$('#regionalImageryToggle'),credit=$('#regionalImageryCredit');toggle.disabled=true;
+ credit.textContent='Loading regional NAIP mosaic…';
+ try{
+  const info=await(await api('/api/weather/regional-ortho-info')).json();
+  if(!info.available||info.epsg!==c.crs||info.coverage_fraction!==1)throw Error('Regional image unavailable');
+  const b=info.bbox.map((v,i)=>v-w.meta.origin[i%2]);
+  if(b.some((v,i)=>Math.abs(v-c.extent_local[i])>.01))throw Error('Regional image extent mismatch');
+  const img=new Image();img.src='/api/weather/regional-ortho?sha='+info.jpeg_sha256;await img.decode();
+  if(img.naturalWidth!==info.width||img.naturalHeight!==info.height)throw Error('Regional raster dimension mismatch');
+  if(W!==w||!contextMeshes)return;
+  regionalTexture=new THREE.Texture(img);regionalTexture.colorSpace=THREE.SRGBColorSpace;regionalTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());regionalTexture.needsUpdate=true;
+  for(const key of ['terrain','roof']){
+    const g=contextMeshes[key].geometry,p=g.getAttribute('position'),uv=new Float32Array(p.count*2);
+    for(let i=0;i<p.count;i++){uv[2*i]=(p.getX(i)-b[0])/(b[2]-b[0]);uv[2*i+1]=(-p.getZ(i)-b[1])/(b[3]-b[1]);}
+    g.setAttribute('uv',new THREE.BufferAttribute(uv,2));
+  }
+  function apply(){
+    if(W!==w||!contextMeshes)return;
+    for(const [key,color] of [['terrain','#536159'],['roof','#8f9a95']]){
+     const m=contextMeshes[key].material;m.map=toggle.checked?regionalTexture:null;m.color.set(toggle.checked?'#ffffff':color);m.needsUpdate=true;
+    }
+    contextMeshes.roads.material.opacity=toggle.checked?.25:.9;
+  }
+  toggle.disabled=false;toggle.onchange=apply;apply();w.regionalOrtho=info;
+  credit.textContent='USDA NAIP · 25 Sep 2023 · 4 ft/pixel mosaic · ground and roof surfaces';
+ }catch(e){if(W===w){toggle.disabled=true;credit.textContent='Regional imagery unavailable; mapped geometry retained.'}}
+}

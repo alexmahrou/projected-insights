@@ -43,6 +43,8 @@ def build():
     build_pecos(target,read,cats)
     from imagery import prepare_imagery
     prepare_imagery(target,read)
+    from regional_imagery import prepare_regional_imagery
+    prepare_regional_imagery(target,read)
     try:
         from context import build_context
         build_context(target,read)
