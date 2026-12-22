@@ -1,6 +1,6 @@
 # Pecos 2025 — historical HEC-RAS import package
 
-**Status:** original 2025 LiDAR in its published coordinate frame is the baseline; the candidate translation is a sensitivity case only, not a new datum realization or certified control. The native HEC-RAS 6.6 Linux compute binaries passed the supplied Muncie example (volume error 0.005834%); the Pecos hydraulic run has not yet been compiled or executed in HEC-RAS. No live app changes.
+**Status:** original 2025 LiDAR in its published coordinate frame is the baseline; the candidate translation is a sensitivity case only, not a new datum realization or certified control. This directory is the original geodetic preprocessing package, not the final hydraulic run. Native HEC-RAS 7.0.2 Windows and Linux Pecos runs are now complete; see the [native benchmark](../hecras-native/HECRAS_NATIVE_BENCHMARK.md) and [live methods](https://projected-insights-lab.onrender.com/methods). The final rectangular hydraulic cases separately flag 2020 archival terrain gap-fill (8.72% native / 8.53% candidate). No future physical data were introduced. The native Linux solver executed again on Render Workflows and matched Windows/WSL water-surface and precipitation arrays bit-for-bit.
 
 ## Common reference framework and time cutoff
 
