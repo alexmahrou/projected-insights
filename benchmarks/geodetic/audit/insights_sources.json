@@ -1,0 +1,118 @@
+[
+  {
+    "id": "DRCOG_X088_Y042",
+    "source": "https://arpa-i-insights.s3.amazonaws.com/labels/gis-surface/v1/data/DRCOG/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X088_Y042.copc.laz",
+    "sha256": "211053f6c018de53f11bea7a25248827058264d7a8d7345f11e8e6285bdecbb2",
+    "date": "2025-06-13T00:00:00Z",
+    "wkt": "COMPD_CS[\"NAD83(2011) / Colorado North (ftUS) + NAVD88 height (ftUS)\",PROJCS[\"NAD83(2011) / Colorado North (ftUS)\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",39.3333333333333],PARAMETER[\"central_meridian\",-105.5],PARAMETER[\"standard_parallel_1\",40.7833333333333],PARAMETER[\"standard_parallel_2\",39.7166666666667],PARAMETER[\"false_easting\",3000000],PARAMETER[\"false_northing\",1000000],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6430\"]],VERT_CS[\"NAVD88 height (ftUS)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"6360\"]]]",
+    "count": 1219716,
+    "class_counts": {
+      "1": 385116,
+      "2": 717702,
+      "11": 101903,
+      "64": 14995
+    }
+  },
+  {
+    "id": "DRCOG_X088_Y043",
+    "source": "https://arpa-i-insights.s3.amazonaws.com/labels/gis-surface/v1/data/DRCOG/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X088_Y043.copc.laz",
+    "sha256": "1b9271ca923bf8f84e1004f2f2fd58ac04da69cdda2a6487d2c412a02d64e6d2",
+    "date": "2025-06-13T00:00:00Z",
+    "wkt": "COMPD_CS[\"NAD83(2011) / Colorado North (ftUS) + NAVD88 height (ftUS)\",PROJCS[\"NAD83(2011) / Colorado North (ftUS)\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",39.3333333333333],PARAMETER[\"central_meridian\",-105.5],PARAMETER[\"standard_parallel_1\",40.7833333333333],PARAMETER[\"standard_parallel_2\",39.7166666666667],PARAMETER[\"false_easting\",3000000],PARAMETER[\"false_northing\",1000000],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6430\"]],VERT_CS[\"NAVD88 height (ftUS)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"6360\"]]]",
+    "count": 1192944,
+    "class_counts": {
+      "1": 284214,
+      "2": 530836,
+      "11": 355630,
+      "64": 22264
+    }
+  },
+  {
+    "id": "DRCOG_X088_Y044",
+    "source": "https://arpa-i-insights.s3.amazonaws.com/labels/gis-surface/v1/data/DRCOG/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X088_Y044.copc.laz",
+    "sha256": "e5d5aa0d18e1261ab19a1ea9394f296c2ed6e280cd75af92d92ad0d15ec6321a",
+    "date": "2025-06-13T00:00:00Z",
+    "wkt": "COMPD_CS[\"NAD83(2011) / Colorado North (ftUS) + NAVD88 height (ftUS)\",PROJCS[\"NAD83(2011) / Colorado North (ftUS)\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",39.3333333333333],PARAMETER[\"central_meridian\",-105.5],PARAMETER[\"standard_parallel_1\",40.7833333333333],PARAMETER[\"standard_parallel_2\",39.7166666666667],PARAMETER[\"false_easting\",3000000],PARAMETER[\"false_northing\",1000000],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6430\"]],VERT_CS[\"NAVD88 height (ftUS)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"6360\"]]]",
+    "count": 1367012,
+    "class_counts": {
+      "1": 469281,
+      "2": 545272,
+      "11": 281037,
+      "64": 67883,
+      "65": 3539
+    }
+  },
+  {
+    "id": "DRCOG_X088_Y045",
+    "source": "https://arpa-i-insights.s3.amazonaws.com/labels/gis-surface/v1/data/DRCOG/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X088_Y045.copc.laz",
+    "sha256": "ef18e50d161f8ced86ae20eff909693725bf23e9f9286f95a10f7b4703a3f94c",
+    "date": "2025-06-13T00:00:00Z",
+    "wkt": "COMPD_CS[\"NAD83(2011) / Colorado North (ftUS) + NAVD88 height (ftUS)\",PROJCS[\"NAD83(2011) / Colorado North (ftUS)\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",39.3333333333333],PARAMETER[\"central_meridian\",-105.5],PARAMETER[\"standard_parallel_1\",40.7833333333333],PARAMETER[\"standard_parallel_2\",39.7166666666667],PARAMETER[\"false_easting\",3000000],PARAMETER[\"false_northing\",1000000],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6430\"]],VERT_CS[\"NAVD88 height (ftUS)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"6360\"]]]",
+    "count": 730916,
+    "class_counts": {
+      "1": 330342,
+      "2": 296796,
+      "11": 73448,
+      "64": 6285,
+      "65": 24045
+    }
+  },
+  {
+    "id": "DRCOG_X089_Y042",
+    "source": "https://arpa-i-insights.s3.amazonaws.com/labels/gis-surface/v1/data/DRCOG/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X089_Y042.copc.laz",
+    "sha256": "e20a1013003c52e4bc700079dca75b6e7f21bef1985298e8c90b0cd5ac8b2df0",
+    "date": "2025-06-13T00:00:00Z",
+    "wkt": "COMPD_CS[\"NAD83(2011) / Colorado North (ftUS) + NAVD88 height (ftUS)\",PROJCS[\"NAD83(2011) / Colorado North (ftUS)\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",39.3333333333333],PARAMETER[\"central_meridian\",-105.5],PARAMETER[\"standard_parallel_1\",40.7833333333333],PARAMETER[\"standard_parallel_2\",39.7166666666667],PARAMETER[\"false_easting\",3000000],PARAMETER[\"false_northing\",1000000],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6430\"]],VERT_CS[\"NAVD88 height (ftUS)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"6360\"]]]",
+    "count": 1155988,
+    "class_counts": {
+      "1": 322461,
+      "2": 400672,
+      "11": 424993,
+      "64": 7862
+    }
+  },
+  {
+    "id": "DRCOG_X089_Y043",
+    "source": "https://arpa-i-insights.s3.amazonaws.com/labels/gis-surface/v1/data/DRCOG/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X089_Y043.copc.laz",
+    "sha256": "1cae2f38f54ccc1548aebadd652b520600d91a537a24712349649e90f74b2369",
+    "date": "2025-06-13T00:00:00Z",
+    "wkt": "COMPD_CS[\"NAD83(2011) / Colorado North (ftUS) + NAVD88 height (ftUS)\",PROJCS[\"NAD83(2011) / Colorado North (ftUS)\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",39.3333333333333],PARAMETER[\"central_meridian\",-105.5],PARAMETER[\"standard_parallel_1\",40.7833333333333],PARAMETER[\"standard_parallel_2\",39.7166666666667],PARAMETER[\"false_easting\",3000000],PARAMETER[\"false_northing\",1000000],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6430\"]],VERT_CS[\"NAVD88 height (ftUS)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"6360\"]]]",
+    "count": 1004848,
+    "class_counts": {
+      "1": 114549,
+      "2": 344025,
+      "11": 520568,
+      "64": 25706
+    }
+  },
+  {
+    "id": "DRCOG_X089_Y044",
+    "source": "https://arpa-i-insights.s3.amazonaws.com/labels/gis-surface/v1/data/DRCOG/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X089_Y044.copc.laz",
+    "sha256": "45cef3d67dfee3be6a04b5c3fd8e09d4a94bc2edac0bbbd6d3b2ee914b675df4",
+    "date": "2025-06-13T00:00:00Z",
+    "wkt": "COMPD_CS[\"NAD83(2011) / Colorado North (ftUS) + NAVD88 height (ftUS)\",PROJCS[\"NAD83(2011) / Colorado North (ftUS)\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",39.3333333333333],PARAMETER[\"central_meridian\",-105.5],PARAMETER[\"standard_parallel_1\",40.7833333333333],PARAMETER[\"standard_parallel_2\",39.7166666666667],PARAMETER[\"false_easting\",3000000],PARAMETER[\"false_northing\",1000000],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6430\"]],VERT_CS[\"NAVD88 height (ftUS)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"6360\"]]]",
+    "count": 1162640,
+    "class_counts": {
+      "1": 269867,
+      "2": 455604,
+      "11": 398136,
+      "64": 30460,
+      "65": 8573
+    }
+  },
+  {
+    "id": "DRCOG_X089_Y045",
+    "source": "https://arpa-i-insights.s3.amazonaws.com/labels/gis-surface/v1/data/DRCOG/193156S0531323E_PHC_DRCOG_20250613_050205385414_000_001_01_PC3_X089_Y045.copc.laz",
+    "sha256": "089763baf92f5f5d38327f5119626fa0c922468d02875666dd1a22141505094a",
+    "date": "2025-06-13T00:00:00Z",
+    "wkt": "COMPD_CS[\"NAD83(2011) / Colorado North (ftUS) + NAVD88 height (ftUS)\",PROJCS[\"NAD83(2011) / Colorado North (ftUS)\",GEOGCS[\"NAD83(2011)\",DATUM[\"NAD83_National_Spatial_Reference_System_2011\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]],AUTHORITY[\"EPSG\",\"1116\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"6318\"]],PROJECTION[\"Lambert_Conformal_Conic_2SP\"],PARAMETER[\"latitude_of_origin\",39.3333333333333],PARAMETER[\"central_meridian\",-105.5],PARAMETER[\"standard_parallel_1\",40.7833333333333],PARAMETER[\"standard_parallel_2\",39.7166666666667],PARAMETER[\"false_easting\",3000000],PARAMETER[\"false_northing\",1000000],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"6430\"]],VERT_CS[\"NAVD88 height (ftUS)\",VERT_DATUM[\"North American Vertical Datum 1988\",2005,AUTHORITY[\"EPSG\",\"5103\"]],UNIT[\"US survey foot\",0.304800609601219,AUTHORITY[\"EPSG\",\"9003\"]],AXIS[\"Gravity-related height\",UP],AUTHORITY[\"EPSG\",\"6360\"]]]",
+    "count": 707744,
+    "class_counts": {
+      "1": 244689,
+      "2": 196270,
+      "11": 251650,
+      "64": 7479,
+      "65": 7656
+    }
+  }
+]

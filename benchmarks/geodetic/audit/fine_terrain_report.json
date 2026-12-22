@@ -1,0 +1,24 @@
+{
+  "native": {
+    "resolution_ftUS": 2.5,
+    "provenance_counts": {
+      "0": 29478,
+      "1": 204610,
+      "2": 665,
+      "3": 767
+    },
+    "mainline_nodata": 355,
+    "mainline_cells": 21512
+  },
+  "candidate": {
+    "resolution_ftUS": 2.5,
+    "provenance_counts": {
+      "0": 30277,
+      "1": 203770,
+      "2": 678,
+      "3": 795
+    },
+    "mainline_nodata": 352,
+    "mainline_cells": 21501
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "number_of_cells": 14720,
+  "observed_cells": 13360,
+  "bridge_interpolated": 40,
+  "isolated_gap_interpolated": 65,
+  "no_data": 1255,
+  "road_cells": 1337,
+  "mainline_no_data": 0,
+  "model_horizontal_epsg": 6430,
+  "vertical_epsg": 6360,
+  "unit": "US survey feet",
+  "source_epoch": "2025-06-13",
+  "source_shifts_utm_m": [
+    1.3619452414638447,
+    -1.7189389348359365,
+    0.6675402373784871
+  ],
+  "valid_geometry_type": "Polygon",
+  "valid_domain_ft2": 1346500.0,
+  "bridge_left_right_ft": [
+    5228.780088262133,
+    5228.500088262133
+  ],
+  "reference_bridge_median_ft": {
+    "2013": 5228.65869140625,
+    "2020": 5228.58935546875
+  },
+  "old_dem_used_to_fill": false,
+  "current_utility_values_used": false
+}

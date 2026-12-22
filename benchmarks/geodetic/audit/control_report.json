@@ -1,0 +1,123 @@
+{
+  "mark": "491B",
+  "survey_date_NAVD88": "2018-10-19",
+  "description": "CCD BRASS CAP, NE COR, TOP OF CURB 3' S OF CL OF INLET",
+  "reported_elevation_ft_NAVD88": 5254.61,
+  "transformed_EPSG6430": [
+    3138756.4115830488,
+    1164576.5076128289
+  ],
+  "neighborhood_diagnostic": {
+    "native": {
+      "0.5": {
+        "n": 5,
+        "median_ft": 5251.9400000000005,
+        "median_minus_mark_ft": -2.6699999999991633,
+        "max_ft": 5251.99
+      },
+      "1": {
+        "n": 21,
+        "median_ft": 5251.96,
+        "median_minus_mark_ft": -2.649999999999636,
+        "max_ft": 5252.02
+      },
+      "2": {
+        "n": 62,
+        "median_ft": 5251.9400000000005,
+        "median_minus_mark_ft": -2.6699999999991633,
+        "max_ft": 5252.07
+      },
+      "3": {
+        "n": 134,
+        "median_ft": 5251.93,
+        "median_minus_mark_ft": -2.6799999999993815,
+        "max_ft": 5252.12
+      },
+      "5": {
+        "n": 387,
+        "median_ft": 5251.92,
+        "median_minus_mark_ft": -2.6899999999996,
+        "max_ft": 5252.1900000000005
+      },
+      "8": {
+        "n": 970,
+        "median_ft": 5251.87,
+        "median_minus_mark_ft": -2.7399999999997817,
+        "max_ft": 5252.22
+      },
+      "10": {
+        "n": 1480,
+        "median_ft": 5251.81,
+        "median_minus_mark_ft": -2.7999999999992724,
+        "max_ft": 5252.26
+      },
+      "15": {
+        "n": 3281,
+        "median_ft": 5251.8,
+        "median_minus_mark_ft": -2.8099999999994907,
+        "max_ft": 5252.26
+      }
+    },
+    "candidate": {
+      "0.5": {
+        "n": 6,
+        "median_ft": 5254.100088262134,
+        "median_minus_mark_ft": -0.5099117378658775,
+        "max_ft": 5254.230088262133
+      },
+      "1": {
+        "n": 17,
+        "median_ft": 5254.120088262133,
+        "median_minus_mark_ft": -0.48991173786635045,
+        "max_ft": 5254.320088262133
+      },
+      "2": {
+        "n": 55,
+        "median_ft": 5254.140088262133,
+        "median_minus_mark_ft": -0.4699117378668234,
+        "max_ft": 5254.3800882621335
+      },
+      "3": {
+        "n": 136,
+        "median_ft": 5254.160088262133,
+        "median_minus_mark_ft": -0.44991173786638683,
+        "max_ft": 5254.450088262133
+      },
+      "5": {
+        "n": 367,
+        "median_ft": 5254.1300882621335,
+        "median_minus_mark_ft": -0.47991173786613217,
+        "max_ft": 5254.450088262133
+      },
+      "8": {
+        "n": 960,
+        "median_ft": 5254.100088262133,
+        "median_minus_mark_ft": -0.509911737866787,
+        "max_ft": 5254.450088262133
+      },
+      "10": {
+        "n": 1460,
+        "median_ft": 5254.080088262133,
+        "median_minus_mark_ft": -0.5299117378663141,
+        "max_ft": 5254.450088262133
+      },
+      "15": {
+        "n": 3255,
+        "median_ft": 5254.070088262133,
+        "median_minus_mark_ft": -0.5399117378665323,
+        "max_ft": 5254.500088262133
+      }
+    }
+  },
+  "limitation": "No positively identified brass cap; local curb points are neighborhood checks only; GIS projected coordinates not fully verified survey-quality horizontal positions. Not fitted.",
+  "usgs_2020": {
+    "count": 219,
+    "nearest_checkpoint_id": "VVA085",
+    "nearest_distance_ft": 24073.6311787762,
+    "nearest_NVA_distance_ft": 24199.87624539505,
+    "nva_count": 123,
+    "DEM_RMSE_cm": 6.92,
+    "LPC_RMSE_cm": 6.86,
+    "conclusion": "No checkpoint within scene; cannot qualify 2025 mobile LiDAR accuracy with these."
+  }
+}
