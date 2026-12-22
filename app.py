@@ -1,0 +1,126 @@
+from flask import Flask, jsonify, send_file, Response
+import io, os, json, tempfile, urllib.request, urllib.parse, threading, gzip
+from functools import lru_cache
+import numpy as np
+import pyarrow.parquet as pq
+from pathlib import Path
+import laspy
+
+app=Flask(__name__, static_folder="static")
+BASE="https://arpa-i-insights.s3.us-west-2.amazonaws.com/"
+INDEX=BASE+"labels/manual-semantic/v1/index/manual-semantic-labels-index.geoparquet"
+CLASSES={0:"Unclassified",10:"Rail",11:"Road",14:"Power line",17:"Bridge",64:"Traffic signal",65:"Light pole",66:"Utility box",67:"Misc. infrastructure",68:"Guardrail",69:"Other barrier",70:"Trail",71:"Sidewalk",72:"Driveway",73:"Other vehicular surface"}
+LOCK=threading.Lock()
+MAX_BYTES=64*1024*1024
+MAX_POINTS=500000
+FIXTURES=Path(__file__).parent / 'fixtures'
+STATIC_CATALOG=json.loads((FIXTURES/'catalog.json').read_text())
+def get_file(url, dest, cap):
+    target=urllib.parse.urlparse(url)
+    if target.scheme!="https" or target.hostname not in ("arpa-i-insights.s3.us-west-2.amazonaws.com","arpa-i-insights.s3.amazonaws.com"):
+        raise ValueError("Unapproved data host")
+    with urllib.request.urlopen(url,timeout=30) as response:
+        if urllib.parse.urlparse(response.geturl()).hostname not in ("arpa-i-insights.s3.us-west-2.amazonaws.com","arpa-i-insights.s3.amazonaws.com"):
+            raise ValueError("Unapproved redirect")
+        n=0
+        while True:
+            b=response.read(1024*1024)
+            if not b: break
+            n+=len(b)
+            if n>cap: raise ValueError("Source exceeds byte limit")
+            dest.write(b)
+    dest.seek(0)
+
+@lru_cache(maxsize=1)
+def catalog():
+    f=io.BytesIO()
+    fixtures=[dict(x,fixture=True) for x in STATIC_CATALOG]
+    try: get_file(INDEX,f,2*1024*1024)
+    except Exception: return fixtures
+    columns=["id","sortie","qc_tier","pc:count","label:point_count","label:n_classes_present","proj:epsg","https_path","source_lidar_https_path","norm:scale","norm:offset_x","norm:offset_y","norm:offset_z"]
+    table=pq.read_table(f,columns=columns)
+    rows=[row for row in table.to_pylist() if row['id'] not in {f['id'] for f in fixtures} and row['qc_tier']==1 and row['pc:count']<=5_000_000 and row['https_path']]
+    rows.sort(key=lambda r:(r["label:n_classes_present"],r["label:point_count"]),reverse=True)
+    chosen=[]
+    for epsg in (6430,6626):
+        chosen.extend([r for r in rows if r["proj:epsg"]==epsg][:3])
+    return fixtures+chosen
+
+def project(coords, scale, offset):
+    # local coordinates in the source CRS unit (US survey feet); preserve float precision
+    return np.asarray(coords,dtype=np.float64)*float(scale)+np.asarray(offset,dtype=np.float64)
+
+@lru_cache(maxsize=2)
+def tile_data(i):
+    row=catalog()[i]
+    if row.get('fixture'):
+        return json.loads((FIXTURES/f'{i}.json').read_text()), (FIXTURES/f'{i}.bin.gz').read_bytes()
+    scale=float(row["norm:scale"])
+    origin=[float(row["norm:offset_"+axis]) for axis in "xyz"]
+    counts=np.zeros(256,dtype=np.int64)
+    samples=[]
+    total=0
+    rng=np.random.default_rng(20261222)
+    with tempfile.TemporaryFile() as f:
+        get_file(row["https_path"],f,MAX_BYTES)
+        with laspy.open(f,closefd=False) as las:
+            n=las.header.point_count
+            if n>5_000_000 or n<1: raise ValueError("Tile exceeds point budget")
+            # retain small classes and sample background, bounded proportional allocation
+            p=min(1.0,MAX_POINTS/n)
+            for pts in las.chunk_iterator(100_000):
+                cls=np.asarray(pts.classification,dtype=np.uint8)
+                counts+=np.bincount(cls,minlength=256)
+                total+=len(cls)
+                keep=rng.random(len(cls))<p
+                # additional sample of labeled assets, with later cap
+                keep|=(cls!=0)&(cls!=11)
+                local=np.column_stack((np.asarray(pts.x)[keep], np.asarray(pts.y)[keep], np.asarray(pts.z)[keep]))*scale
+                packed=np.column_stack((local[:,0],local[:,2],-local[:,1],cls[keep])).astype("<f4")
+                samples.append(packed)
+    packed=np.concatenate(samples)
+    if len(packed)>MAX_POINTS:
+        labeled=np.flatnonzero((packed[:,3]!=0)&(packed[:,3]!=11)); background=np.flatnonzero((packed[:,3]==0)|(packed[:,3]==11))
+        if len(labeled)>=MAX_POINTS: ids=rng.choice(labeled,MAX_POINTS,replace=False)
+        else: ids=np.concatenate((labeled,rng.choice(background,min(len(background),MAX_POINTS-len(labeled)),replace=False)))
+        packed=packed[ids]
+    meta={"id":row["id"],"sortie":row["sortie"],"epsg":row["proj:epsg"],"origin":origin,"scale":scale,"qc_tier":row["qc_tier"],
+          "unit":"US survey foot","snapshot":False,"vertical_frame":"Not independently checked for this live tile","point_count":total,"display_count":len(packed),"source":row["https_path"],"raw_source":row["source_lidar_https_path"],
+          "counts":{str(c):int(n) for c,n in enumerate(counts) if n},"classes":CLASSES,
+          "bounds":[packed[:,:3].min(axis=0).tolist(),packed[:,:3].max(axis=0).tolist()]}
+    return meta,gzip.compress(packed.tobytes(),compresslevel=4)
+
+@app.get("/")
+def index(): return app.send_static_file("index.html")
+@app.get("/healthz")
+def health(): return {"ok":True}
+@app.get("/api/catalog")
+def api_catalog():
+    try:
+        with LOCK: rows=catalog()
+        return jsonify([{"i":i,"id":r["id"],"sortie":r["sortie"],"epsg":r["proj:epsg"],"points":r["pc:count"],"labels":r["label:n_classes_present"],"snapshot":bool(r.get('fixture')),"mode":r.get("mode","semantic"),"title":r.get("title")} for i,r in enumerate(rows)])
+    except Exception:
+        app.logger.exception("Source catalog unavailable")
+        return jsonify(error="Public INSIGHTS catalog unavailable; retry later."),503
+@app.get("/api/tile/<int:i>")
+def api_tile(i):
+    try:
+        with LOCK:
+            if i>=len(catalog()): return jsonify(error="Unknown tile"),404
+            meta,_=tile_data(i)
+        return jsonify(meta)
+    except Exception:
+        app.logger.exception("Tile could not be decoded")
+        return jsonify(error="Public LiDAR tile could not be decoded; retry later."),503
+@app.get("/api/tile/<int:i>/points")
+def api_points(i):
+    try:
+        with LOCK:
+            if i>=len(catalog()): return jsonify(error="Unknown tile"),404
+            _,data=tile_data(i)
+        return Response(data, headers={"Content-Type":"application/octet-stream","Content-Encoding":"gzip","Cache-Control":"public, max-age=1800"})
+    except Exception:
+        app.logger.exception("Tile could not be decoded")
+        return jsonify(error="Point cloud unavailable"),503
+if __name__=="__main__":
+    app.run(host="127.0.0.1",port=int(os.getenv("PORT","10000")),debug=False)

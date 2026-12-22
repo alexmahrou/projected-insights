@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+.env
+node_modules/
+*.laz
+*.las
+*.parquet
+preview-*.log
+fixtures/
+static/vendor/
+static/view.bundle.js
