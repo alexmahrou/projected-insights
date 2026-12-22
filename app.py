@@ -139,6 +139,17 @@ def weather_skyline():
     if not path.exists(): return jsonify(error="Skyline excerpt unavailable"),404
     return send_file(path,mimetype="image/webp")
 
+@app.get("/api/weather/radar-info")
+def weather_radar_info():
+    path=FIXTURES/"radar.json"
+    if not path.exists(): return jsonify(available=False)
+    return send_file(path,mimetype="application/json")
+@app.get("/api/weather/radar")
+def weather_radar():
+    path=FIXTURES/"radar.webp"
+    if not path.exists() or not (FIXTURES/"radar.json").exists(): return jsonify(error="Radar archive unavailable"),404
+    return send_file(path,mimetype="image/webp")
+
 @app.get("/api/weather/ortho")
 def weather_ortho():
     path=FIXTURES/"weather-ortho.jpg"

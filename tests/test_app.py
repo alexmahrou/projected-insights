@@ -58,6 +58,30 @@ class SkylineTests(unittest.TestCase):
         self.assertEqual(Image.open(io.BytesIO(r.data)).size,(3200,2408))
         run=c.get('/api/weather/run/limited').get_json()
         self.assertEqual([f['model_utc'] for f in m['frames']],[f['utc'] for f in run['stats']])
+class RadarLoopTests(unittest.TestCase):
+    def test_radar_sampling(self):
+        import hashlib,io
+        from datetime import datetime
+        from PIL import Image
+        c=app.app.test_client()
+        m=c.get('/api/weather/radar-info').get_json()
+        if not m.get('available'): self.skipTest('Optional radar source unavailable')
+        frames=m['frames']
+        self.assertEqual(len(frames),25)
+        self.assertEqual(len({x['sha256'] for x in frames}),25)
+        self.assertEqual(frames[0]['utc'],'2025-06-26T01:00:00Z')
+        self.assertEqual(frames[12]['utc'],'2025-06-26T02:00:00Z')
+        self.assertEqual(frames[-1]['utc'],'2025-06-26T03:00:00Z')
+        r=c.get('/api/weather/radar')
+        self.assertEqual(r.status_code,200)
+        self.assertEqual(hashlib.sha256(r.data).hexdigest(),m['sprite_sha256'])
+        self.assertEqual(Image.open(io.BytesIO(r.data)).size,(2400,1800))
+        run=c.get('/api/weather/run/limited').get_json()
+        for stat in run['stats']:
+            f=max(x['utc'] for x in frames if x['utc']<=stat['utc'])
+            lag=(datetime.fromisoformat(stat['utc'])-datetime.fromisoformat(f)).total_seconds()
+            self.assertGreaterEqual(lag,0)
+            self.assertLess(lag,300)
 class DecisionEndpointTests(unittest.TestCase):
     def test_persisted_comparison(self):
         c=app.app.test_client()

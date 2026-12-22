@@ -47,6 +47,12 @@ def build():
     except Exception as e:
         print("Skyline context unavailable; replay unaffected:",type(e).__name__,str(e)[:150],flush=True)
         (target/"skyline.json").write_text(json.dumps({"available":False,"message":"Archived camera source temporarily unavailable"}))
+    try:
+        from radar_loop import prepare_radar
+        prepare_radar(target,read)
+    except Exception as e:
+        print("Radar context unavailable; replay unaffected:",type(e).__name__,str(e)[:150],flush=True)
+        (target/"radar.json").write_text(json.dumps({"available":False,"message":"Archived radar source temporarily unavailable"}))
     from imagery import prepare_imagery
     prepare_imagery(target,read)
     from regional_imagery import prepare_regional_imagery
