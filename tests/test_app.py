@@ -40,6 +40,24 @@ class WeatherTests(unittest.TestCase):
             self.assertTrue(all(v['stored_ft3']>=0 for v in r['stats']))
             event=next(v for v in r['stats'] if v['utc']=='2025-06-26T02:00:00Z')
             self.assertGreater(event['road_max_ft'],0)
+class SkylineTests(unittest.TestCase):
+    def test_skyline_alignment(self):
+        import hashlib,io
+        from PIL import Image
+        c=app.app.test_client()
+        m=c.get('/api/weather/skyline-info').get_json()
+        if not m.get('available'): self.skipTest('Optional camera source unavailable')
+        self.assertEqual(len(m['frames']),61)
+        self.assertEqual(m['frames'][0]['source_frame'],434)
+        self.assertEqual(m['frames'][29]['model_utc'],'2025-06-26T02:00:00Z')
+        self.assertEqual(m['frames'][29]['camera_mdt_minute'],'20:00')
+        self.assertEqual(m['frames'][-1]['source_frame'],494)
+        r=c.get('/api/weather/skyline')
+        self.assertEqual(r.status_code,200)
+        self.assertEqual(hashlib.sha256(r.data).hexdigest(),m['sprite_sha256'])
+        self.assertEqual(Image.open(io.BytesIO(r.data)).size,(3200,2408))
+        run=c.get('/api/weather/run/limited').get_json()
+        self.assertEqual([f['model_utc'] for f in m['frames']],[f['utc'] for f in run['stats']])
 class DecisionEndpointTests(unittest.TestCase):
     def test_persisted_comparison(self):
         c=app.app.test_client()
@@ -119,5 +137,6 @@ class ImageryTests(unittest.TestCase):
             self.assertIn(b'0.125 s',r.data)
             self.assertIn(b'NAIP',r.data)
 if __name__=='__main__': unittest.main()
+
 
 

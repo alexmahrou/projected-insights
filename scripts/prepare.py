@@ -41,6 +41,12 @@ def build():
     build_incidents(target,read,cats)
     from pecos import build_pecos
     build_pecos(target,read,cats)
+    try:
+        from skyline import prepare_skyline
+        prepare_skyline(target,read)
+    except Exception as e:
+        print("Skyline context unavailable; replay unaffected:",type(e).__name__,str(e)[:150],flush=True)
+        (target/"skyline.json").write_text(json.dumps({"available":False,"message":"Archived camera source temporarily unavailable"}))
     from imagery import prepare_imagery
     prepare_imagery(target,read)
     from regional_imagery import prepare_regional_imagery
@@ -59,4 +65,5 @@ def build():
         (vendor/name).write_bytes(b)
 
 if __name__=='__main__':build()
+
 

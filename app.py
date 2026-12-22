@@ -128,6 +128,17 @@ def api_points(i):
 @app.get("/methods")
 def methods():
     return app.send_static_file("methods.html")
+@app.get("/api/weather/skyline-info")
+def weather_skyline_info():
+    path=FIXTURES/"skyline.json"
+    if not path.exists(): return jsonify(available=False)
+    return send_file(path,mimetype="application/json")
+@app.get("/api/weather/skyline")
+def weather_skyline():
+    path=FIXTURES/"skyline.webp"
+    if not path.exists(): return jsonify(error="Skyline excerpt unavailable"),404
+    return send_file(path,mimetype="image/webp")
+
 @app.get("/api/weather/ortho")
 def weather_ortho():
     path=FIXTURES/"weather-ortho.jpg"
@@ -225,5 +236,6 @@ def weather_runs():
     return jsonify(out)
 if __name__=="__main__":
     app.run(host="127.0.0.1",port=int(os.getenv("PORT","10000")),debug=False)
+
 
 
