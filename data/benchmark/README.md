@@ -1,0 +1,10 @@
+# Verified hydraulic benchmark replays
+
+The .json.gz files contain 61 two-minute display intervals after a dry time-zero state. They are derived from completed HEC-RAS 7.0.2 and ANUGA 4.2.0 runs, not generated images. Use the original coordinate grid and source provenance masks. Absolute elevations and depth use millimetres in little-endian binary; rows south-to-north. The visible LiDAR remains original source coordinates.
+
+Open-edge HEC runs use raw rainfall, uniform n=0.025, no pipes or infiltration, old DEM gap fill. Native Windows and Linux 7.0.2 water surface and precipitation arrays matched bit-for-bit in all 3,680 real cells × 62 native timestamps. The verified Linux cloud task must match the exact hashes in runtime_manifest.json before any cloud label or result is persisted. The official engine runtime is staged only in the user's private existing database, using exact content hashes and an unguessable one-time authorization; no vendor binary or token is published here. The public manifest contains only hashes, sizes and case name. Subject to USACE Terms and Conditions.
+
+Closed-domain solver control: 10-ft native HEC terrain (same file/hash across cases), 29.222698 mm of delivered rainfall in both solvers, n=.025, dry initial condition, no boundary flux, no infiltration/drainage. HEC-RAS uses SWE-ELM with quadrilateral cells and subgrid terrain; ANUGA uses DE0 with two triangles per nominal square and nearest pixel terrain at centroids. Different discretization/terrain representations are expressly not treated as identical numerical geometry. A preliminary ANUGA vertex interpolation + nearest water-surface subtraction produced spurious >13-ft road depths and was rejected: the published ANUGA figures are actual triangle depths on the 10-ft reference grid. Neither model was fit to the observed depth.
+
+An HEC surface subgrid readback subtracts the actual native quantized terrain, so displayed 1.31/1.20 ft and 4.25/3.00 ft differ by <0.02 ft from previous summary using unquantized terrain. Native HEC source grid and 2020 gap-fill documented on hydraulic-benchmark branch. No newer physical data introduced.
+

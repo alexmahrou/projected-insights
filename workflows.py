@@ -28,4 +28,10 @@ def simulate(ctx:TaskContext,scenario:str)->dict:
 @app.task
 async def replay_event(ctx:TaskContext)->list:
  return await asyncio.gather(*(ctx.run(simulate,name) for name in SCENARIOS))
+@app.task(plan='4c-8g',timeout_seconds=240)
+def run_hecras(ctx:TaskContext)->dict:
+ from scripts.hec_cloud import run_verified_hec
+ return run_verified_hec()
 if __name__=='__main__':app.start()
+
+

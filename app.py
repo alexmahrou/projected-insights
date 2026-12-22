@@ -245,8 +245,11 @@ def weather_runs():
                     out=[dict(id=r[0],scenario=r[1],created_at=r[2].isoformat(),max_road_depth_ft=r[3],runner=r[4]) for r in c.fetchall()]
         except Exception: app.logger.warning('Run registry not available')
     return jsonify(out)
+from scripts.benchmark_api import register_benchmark_routes
+register_benchmark_routes(app)
 if __name__=="__main__":
     app.run(host="127.0.0.1",port=int(os.getenv("PORT","10000")),debug=False)
+
 
 
 

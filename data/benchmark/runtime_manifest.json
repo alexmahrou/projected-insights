@@ -1,0 +1,129 @@
+{
+  "archive_sha256": "e4636899e142f5a4332fceee4602ed6fbb6bee7afb2dc8d5f32a216627b194b4",
+  "bytes": 226543646,
+  "chunk_size": 8388608,
+  "chunks": [
+    {
+      "size": 8388608,
+      "sha256": "49a15c0814a6730938ba9f9182ea9cd1ca5569a44e3fd7cd94c8d4563584e016"
+    },
+    {
+      "size": 8388608,
+      "sha256": "f51adc11b78b9d4bee6faf15d09a94cb544e925d7cdaade2502c1a7d369507fe"
+    },
+    {
+      "size": 8388608,
+      "sha256": "4677251c092d6d68ac18da36e33d1c85c28aa788c62288dff856bf34781adea7"
+    },
+    {
+      "size": 8388608,
+      "sha256": "bbae3caa08357ac938c93d50f60fdf4fc338353dcdd60b976e9dc85faef5eb54"
+    },
+    {
+      "size": 8388608,
+      "sha256": "aaecf59a2bc54d72feb58d43e14eaf874dc106abd150a34c229494c720f6d150"
+    },
+    {
+      "size": 8388608,
+      "sha256": "2502e6ac90deb2ee4e7d557180ac74ed3127ea06c70011dcfdcd86e5bb4251b6"
+    },
+    {
+      "size": 8388608,
+      "sha256": "2d658fe34c605067a2797245bd42fdccb9e1543d1bdbd52cb333efb3cbc06b54"
+    },
+    {
+      "size": 8388608,
+      "sha256": "ab3d67f2e4d9176cff52a0ef47a3e19438d63d4635e0e14ba74c622048d12d8f"
+    },
+    {
+      "size": 8388608,
+      "sha256": "f12f945794aba1c7cd102f0ed3b81cfece5b251484e02cc2d914874e0be2eff7"
+    },
+    {
+      "size": 8388608,
+      "sha256": "9bb8a848bf71bc3453a995e5369a448c2f7ff3dfcfd469ed9687f13c0604723e"
+    },
+    {
+      "size": 8388608,
+      "sha256": "1a8e7cf659bbba70be1c3b518c32ccf1852bd2c17b15a7dd199c32b7a2d508b1"
+    },
+    {
+      "size": 8388608,
+      "sha256": "a86def572e70887e5b16afbde59794a295ae190baeae589fff19997974bd15c4"
+    },
+    {
+      "size": 8388608,
+      "sha256": "2567e1279ca0da524bc7e18c86c22722e5c2df9de298f3caeb79e62881f97656"
+    },
+    {
+      "size": 8388608,
+      "sha256": "fae2a11af80d37423cf0d6c1ef7f26b0671024c53d4deef491bba668d51050c6"
+    },
+    {
+      "size": 8388608,
+      "sha256": "e48bbfe6da8bd3efac25afc90134d7d51daf72f9cb14a6399c634c3c1776e084"
+    },
+    {
+      "size": 8388608,
+      "sha256": "9a6f905a625cac19c3d149ab05c39666c68550042ea28db3f30a0949e8e5f0a9"
+    },
+    {
+      "size": 8388608,
+      "sha256": "5dac737f50291b0b199b5f10f2efb57538d873ad1e5522bd3ba1aeafe56af374"
+    },
+    {
+      "size": 8388608,
+      "sha256": "105394d7e6178cb19451de3f1f30d22b4230e5e4b83fd4dc433c5a5350e1bd91"
+    },
+    {
+      "size": 8388608,
+      "sha256": "4af72070d9ff836e7bb025abfa63e625fa0b496e56dd37044d088221fb8e7574"
+    },
+    {
+      "size": 8388608,
+      "sha256": "144a1caae6fa293e4ecb6128bed396a7a8f6c27426a7105245f8c149a675b221"
+    },
+    {
+      "size": 8388608,
+      "sha256": "ae80030e3a170cc6c97016d8a3dc89be77fc054b5448c2bdcf401ba3cd503d2e"
+    },
+    {
+      "size": 8388608,
+      "sha256": "7cc7824a09e7fe6238cf6934837a8338c5b07a12ac2c3aadfcef9dd2d185695a"
+    },
+    {
+      "size": 8388608,
+      "sha256": "412e501c5796a381bac21930ebf81e149eec5eedbe75634333715cbe2845b4d8"
+    },
+    {
+      "size": 8388608,
+      "sha256": "f94242f17e2401bf20c888df53ad1cc4118a78b87b1a4580243352e9de0eb26f"
+    },
+    {
+      "size": 8388608,
+      "sha256": "16b97055172301c767253643e362f032394a99c389f11944b29b1829976f0e34"
+    },
+    {
+      "size": 8388608,
+      "sha256": "6749aac1a8689febb7c8cd92240a1508a0c584913006b3dd1508a92777312c30"
+    },
+    {
+      "size": 8388608,
+      "sha256": "28c9fa0acd6652e54bf69071fec8bcba1755a72b5f0624193053f17aa8d800f8"
+    },
+    {
+      "size": 51230,
+      "sha256": "8e2acede2319287a1922fb8da9bcc5bc72e89249f732cf2ec2002a57f1227007"
+    }
+  ],
+  "token_sha256": "0c6fb724eabba42fe749b42af16674ed3a7bba3e7c2a621befb1b121b51ce114",
+  "case": "Pecos_native_padded_rect_20ft",
+  "engine": "HEC-RAS 7.0.2",
+  "official_installer_sha256": "D830F4F5B3E8B1BC5F2F1E7EC339423F6721A7B3E75EBA8088A5DC2E4FA07062",
+  "expected_wse_sha256": "c723f81222ecc756cb3934052a355c3fe75412032c54650e685d8fffff4c8a8d",
+  "expected_rain_sha256": "b6d6d08683d9f42b024a8329a9811068b29e742afad0a93ec5d515cc149c1ba1",
+  "expected_shape": [
+    62,
+    3680
+  ]
+}

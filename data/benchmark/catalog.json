@@ -1,0 +1,66 @@
+{
+  "results": [
+    {
+      "id": "hec-native-open",
+      "label": "HEC-RAS 7.0.2 \u00b7 native / open-edge raw rain",
+      "solver": "HEC-RAS 7.0.2 SWE-ELM",
+      "closed_control": false,
+      "event_depth_ft": 1.3066,
+      "peak_depth_ft": 4.2505,
+      "volume_error_pct": 0.1521,
+      "seconds": 27
+    },
+    {
+      "id": "hec-candidate-open",
+      "label": "HEC-RAS 7.0.2 \u00b7 provisional registration / open-edge raw rain",
+      "solver": "HEC-RAS 7.0.2 SWE-ELM",
+      "closed_control": false,
+      "event_depth_ft": 1.2007,
+      "peak_depth_ft": 2.9985,
+      "volume_error_pct": 0.155,
+      "seconds": 28
+    },
+    {
+      "id": "hec-control20",
+      "label": "HEC-RAS 7.0.2 \u00b7 closed control / 20 ft mesh",
+      "solver": "HEC-RAS 7.0.2 SWE-ELM",
+      "closed_control": true,
+      "event_depth_ft": 1.3071,
+      "peak_depth_ft": 4.2798,
+      "volume_error_pct": 0.2152,
+      "seconds": 20
+    },
+    {
+      "id": "hec-control10",
+      "label": "HEC-RAS 7.0.2 \u00b7 closed control / 10 ft mesh",
+      "solver": "HEC-RAS 7.0.2 SWE-ELM",
+      "closed_control": true,
+      "event_depth_ft": 1.5073,
+      "peak_depth_ft": 4.2437,
+      "volume_error_pct": 0.201,
+      "seconds": 90
+    },
+    {
+      "id": "anuga-control20",
+      "label": "ANUGA 4.2.0 \u00b7 closed control / 20 ft grid (triangles)",
+      "solver": "ANUGA 4.2.0 DE0",
+      "closed_control": true,
+      "event_depth_ft": 0.7694,
+      "peak_depth_ft": 3.5492,
+      "volume_error_pct": -3.6120021298349645e-10,
+      "seconds": 31.433232500014128
+    },
+    {
+      "id": "anuga-control10",
+      "label": "ANUGA 4.2.0 \u00b7 closed control / 10 ft grid (triangles)",
+      "solver": "ANUGA 4.2.0 DE0",
+      "closed_control": true,
+      "event_depth_ft": 0.6932,
+      "peak_depth_ft": 3.9899,
+      "volume_error_pct": -3.5924109107465076e-10,
+      "seconds": 170.02472640000633
+    }
+  ],
+  "note": "Closed-domain control has zero outlets, losses, and inflow. Matched inputs; numerical topography representation/mesh differs. Not field validation. Open cases are not equivalent to original drainage model.",
+  "noaa_event": "Approximately 1\u20132 ft reported at 20:00 MDT; no later observed depth."
+}

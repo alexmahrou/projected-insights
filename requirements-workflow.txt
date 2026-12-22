@@ -1,3 +1,5 @@
 render==1.16.0
 -r requirements.txt
 psycopg[binary]==3.2.9
+
+h5py==3.16.0
