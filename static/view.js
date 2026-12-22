@@ -151,11 +151,11 @@ async function loadRadarLoop(w){
   frame.hidden=true;clock.textContent='Loading archived radar…';
   try{
     const m=await(await api('/api/weather/radar-info')).json();if(W!==w)return;
-    if(!m.available||m.frames.length!==25)throw Error('Source unavailable');
+    if(!m.available||m.frames.length!==61)throw Error('Source unavailable');
     const img=new Image();img.src='/api/weather/radar?sha='+m.sprite_sha256;await img.decode();
     if(W!==w)return;
     if(img.naturalWidth!==m.columns*m.frame_width||img.naturalHeight!==m.rows*m.frame_height)throw Error('Unexpected radar raster');
-    w.radarLoop=m;w.radarLoopImage=img;frame.style.backgroundImage='url("'+img.src+'")';
+    w.radarLoop=m;w.radarLoopImage=img;frame.style.backgroundImage='url("'+img.src+'")';frame.style.backgroundSize=(m.columns*100)+'% '+(m.rows*100)+'%';
     note.textContent='Observed base reflectivity (dBZ); separate from MRMS rain rate. Marker is approximate report location.';
     if(w.run)renderRadarLoop(w.run.stats[+$('#weatherSlider').value].utc);
   }catch(e){if(W!==w)return;clock.textContent='Radar excerpt unavailable';note.textContent='Model and camera replay remain available.'}
@@ -178,16 +178,16 @@ async function loadSkyline(w){
     const m=await(await api('/api/weather/skyline-info')).json();if(W!==w)return;
     if(!m.available)throw Error('Source temporarily unavailable');
     const img=new Image();img.src='/api/weather/skyline?sha='+m.sprite_sha256;await img.decode();
-    if(W!==w)return;if(img.naturalWidth!==m.columns*m.frame_width||img.naturalHeight!==m.rows*m.frame_height||m.frames.length!==61)throw Error('Unexpected archive raster');
-    w.skyline=m;w.skylineImage=img;frame.style.backgroundImage='url("'+img.src+'")';frame.hidden=false;
-    note.textContent='Actual skyline; not Pecos. Camera ~30 sec after model minute. Hour banner may lag.';
+    if(W!==w)return;if(img.naturalWidth!==m.columns*m.frame_width||img.naturalHeight!==m.rows*m.frame_height||m.frames.length!==108)throw Error('Unexpected archive raster');
+    w.skyline=m;w.skylineImage=img;frame.style.backgroundImage='url("'+img.src+'")';frame.style.backgroundSize=(m.columns*100)+'% '+(m.rows*100)+'%';frame.hidden=false;
+    note.textContent='Actual skyline; not Pecos roadway. Camera ~32–51 seconds after model minute. Last archived frame 22:36 MDT. Hour banner may lag.';
     if(w.run)renderSkyline(w.run.stats[+$('#weatherSlider').value].utc);
   }catch(e){if(W!==w)return;clock.textContent='Camera excerpt unavailable';note.textContent='Replay remains available. Download original state archive.'}
 }
 function renderSkyline(utc){
   if(!W?.skyline)return;const m=W.skyline, f=m.frames.find(x=>x.model_utc===utc);
   const frame=$('#skylineFrame'),clock=$('#skylineClock');
-  if(!f){frame.hidden=true;clock.textContent='No matching camera sample';return;}
+  if(!f){frame.hidden=true;clock.textContent='No matching camera sample (archive ends 22:36 MDT)';return;}
   frame.hidden=false;frame.style.backgroundPosition=(f.col/(m.columns-1)*100)+'% '+(f.row/(m.rows-1)*100)+'%';
   clock.textContent=f.camera_mdt_minute+' MDT · archived sample';
   frame.setAttribute('aria-label','Real Denver skyline camera image recorded around '+f.camera_mdt_minute+' MDT, June 25 2025');
