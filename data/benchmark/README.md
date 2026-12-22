@@ -10,3 +10,7 @@ An HEC surface subgrid readback subtracts the actual native quantized terrain, s
 
 
 Spatial sensitivity on the published 10-ft display grid: at 20:00 MDT, native versus provisional registration maximum-depth cells are 103 US survey ft (31.4 m) apart. Mainline area ≥1 ft is 500/400 ft² then and 15,300/17,100 ft² at the last frame. The deeper maximum does not necessarily mean greater flooded area.
+
+Three-way 10-ft numerical control: Projected FV Manning (0.125 s) uses the same historical 10-ft terrain file and delivered forcing as HEC and ANUGA; 1.0228 ft at 20:00 MDT, peak 3.9753 ft, mass residual approximately 4.3e-9 ft³. The full replay is fv-control10.json.gz. Source SVG chart data are static/model-control.json; face velocity and boundary discharge data from the native Windows open-edge HDF are static/flow-audit.json.gz; arrow direction is normal to the face, not reconstructed trajectories. The cloud qualification proves WSE/rain only, not independently face-flow equality.
+
+Copy scripts/fv_control10.py, scripts/export_fv_control.py and scripts/export_flow_audit.py unchanged into the extracted benchmark working directory and run them there (controlled_forcing.json, terrain rasters, masks, original HEC runs, and app-stage checkout). The flow exporter writes JSON; gzip it with mtime=0 for the viewer. These scripts read native model HDF results and recorded forcing; no vendor runtime is embedded.

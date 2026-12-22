@@ -26,3 +26,29 @@ def test_correct_model_comparison():
  assert MANIFEST['bytes']==sum(x['size'] for x in MANIFEST['chunks'])
  assert len(MANIFEST['expected_wse_sha256'])==64
 
+
+def test_three_way_control_and_native_flux():
+ from pathlib import Path
+ from scripts.benchmark_api import ROOT
+ c=json.loads((ROOT/'static/model-control.json').read_text())
+ assert len(c['times'])==61 and c['times'][29]=='2025-06-26T02:00:00Z'
+ assert len(c['curves'])==3
+ for curve in c['curves']:
+  replay=load_benchmark(curve['id'])
+  assert replay['closed_control']
+  assert np.array_equal(curve['depth_ft'],[r['road_max_ft'] for r in replay['stats']])
+  assert abs(replay['extra']['delivered_rain_mm']-29.22269847393)<1e-5
+  assert abs(replay['stats'][-1]['received_ft3']-141128)<1.0
+  assert replay['stats'][-1]['boundary_ft3']==0
+ a=json.loads(gzip.decompress((ROOT/'static/flow-audit.json.gz').read_bytes()))
+ for key,f in a['cases'].items():
+  replay=load_benchmark(key)
+  assert f['hdf_sha256']==replay['extra']['native_hdf_sha256']
+  assert np.asarray(f['velocity_ft_s']).shape==(61,100)
+  assert np.asarray(f['velocity_wse_local_ft']).shape==(61,100)
+  assert np.asarray(f['boundary_q_stage']).shape==(61,64,2)
+  assert np.all(np.asarray(f['boundary_q_stage'])[:,:,0]>=0)
+  normals=np.asarray(f['velocity_faces'])[:,2:4]
+  assert np.allclose(np.linalg.norm(normals,axis=1),1,atol=1e-4)
+  assert len(f['edges'])==4 and all(len(e[2])==62 for e in f['edges'])
+  assert sum(e[2][30] for e in f['edges'])>0

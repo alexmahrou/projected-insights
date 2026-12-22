@@ -59,6 +59,16 @@
       "peak_depth_ft": 3.9899,
       "volume_error_pct": -3.5924109107465076e-10,
       "seconds": 170.02472640000633
+    },
+    {
+      "id": "fv-control10",
+      "label": "Projected FV Manning \u00b7 closed control / 10 ft grid",
+      "solver": "Projected FV Manning diffusive control",
+      "closed_control": true,
+      "event_depth_ft": 1.0228,
+      "peak_depth_ft": 3.9753,
+      "volume_error_pct": 3.0314833747280368e-12,
+      "seconds": 46.83264350000536
     }
   ],
   "note": "Closed-domain control has zero outlets, losses, and inflow. Matched inputs; numerical topography representation/mesh differs. Not field validation. Open cases are not equivalent to original drainage model.",
