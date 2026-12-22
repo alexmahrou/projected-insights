@@ -122,5 +122,42 @@ def api_points(i):
     except Exception:
         app.logger.exception("Tile could not be decoded")
         return jsonify(error="Point cloud unavailable"),503
+@app.get("/api/weather/grid")
+def weather_grid():
+    return send_file(FIXTURES/'weather-grid.json',mimetype='application/json')
+@app.get("/api/weather/rain")
+def weather_rain():
+    return send_file(FIXTURES/'weather-rain.json',mimetype='application/json')
+@app.get("/api/weather/run/<scenario>")
+def weather_run(scenario):
+    if scenario not in ('blocked','limited','open'):
+        return jsonify(error="Unknown scenario"),404
+    uri=os.getenv("DATABASE_URL")
+    if uri:
+        try:
+            import psycopg
+            with psycopg.connect(uri,connect_timeout=3) as conn:
+                with conn.cursor() as c:
+                    c.execute("SELECT payload FROM weather_runs WHERE scenario=%s ORDER BY created_at DESC LIMIT 1",(scenario,))
+                    row=c.fetchone()
+                    if row: return jsonify(row[0])
+        except Exception: app.logger.warning('Run registry not available; using build-generated snapshot')
+    path=FIXTURES/f'weather-{scenario}.json'
+    if not path.exists():return jsonify(error="Replay not ready"),503
+    result=json.loads(path.read_text());result['runner']='Render build snapshot'
+    return jsonify(result)
+@app.get("/api/weather/runs")
+def weather_runs():
+    out=[]
+    uri=os.getenv("DATABASE_URL")
+    if uri:
+        try:
+            import psycopg
+            with psycopg.connect(uri,connect_timeout=3) as conn:
+                with conn.cursor() as c:
+                    c.execute("SELECT run_key,scenario,created_at,payload->>'max_road_depth_ft',payload->>'runner' FROM weather_runs ORDER BY created_at DESC LIMIT 30")
+                    out=[dict(id=r[0],scenario=r[1],created_at=r[2].isoformat(),max_road_depth_ft=r[3],runner=r[4]) for r in c.fetchall()]
+        except Exception: app.logger.warning('Run registry not available')
+    return jsonify(out)
 if __name__=="__main__":
     app.run(host="127.0.0.1",port=int(os.getenv("PORT","10000")),debug=False)

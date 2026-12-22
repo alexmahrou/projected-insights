@@ -5,3 +5,4 @@ pyarrow==19.0.1
 laspy==2.6.1
 lazrs==0.9.0
 pyproj==3.7.1
+psycopg[binary]==3.2.9

@@ -9,3 +9,4 @@ preview-*.log
 fixtures/
 static/vendor/
 static/view.bundle.js
+data/*.geojson

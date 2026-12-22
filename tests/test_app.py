@@ -24,4 +24,20 @@ class SnapshotTests(unittest.TestCase):
             self.assertEqual(c.get('/api/tile/99').status_code,404)
         app.catalog.cache_clear(); app.tile_data.cache_clear()
 
+class WeatherTests(unittest.TestCase):
+    def test_replay_contract(self):
+        c=app.app.test_client()
+        g=c.get('/api/weather/grid').json
+        self.assertGreater(g['measured_cells'],10000)
+        self.assertGreater(g['inlets_in_grid'],0)
+        self.assertEqual(c.get('/api/weather/run/nope').status_code,404)
+        import base64
+        for scenario in ('blocked','limited','open'):
+            r=c.get('/api/weather/run/'+scenario).json
+            self.assertEqual(len(r['stats']),61)
+            self.assertLess(abs(r['mass_balance_residual_ft3']),0.001)
+            self.assertEqual(len(gzip.decompress(base64.b64decode(r['frames_b64']))),61*g['nx']*g['ny']*2)
+            self.assertTrue(all(v['stored_ft3']>=0 for v in r['stats']))
+            event=next(v for v in r['stats'] if v['utc']=='2025-06-26T02:00:00Z')
+            self.assertGreater(event['road_max_ft'],0)
 if __name__=='__main__': unittest.main()
