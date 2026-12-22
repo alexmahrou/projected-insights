@@ -14,6 +14,9 @@ LOCK=threading.Lock()
 MAX_BYTES=64*1024*1024
 MAX_POINTS=500000
 FIXTURES=Path(__file__).parent / 'fixtures'
+if os.getenv("DATABASE_URL"):
+    from scripts.register_runs import main as register_runs
+    register_runs()
 STATIC_CATALOG=json.loads((FIXTURES/'catalog.json').read_text())
 def get_file(url, dest, cap):
     target=urllib.parse.urlparse(url)
@@ -138,7 +141,7 @@ def weather_run(scenario):
             import psycopg
             with psycopg.connect(uri,connect_timeout=3) as conn:
                 with conn.cursor() as c:
-                    c.execute("SELECT payload FROM weather_runs WHERE scenario=%s ORDER BY created_at DESC LIMIT 1",(scenario,))
+                    c.execute("SELECT payload FROM weather_runs WHERE scenario=%s AND payload->>'solver_version'='fv-manning-monotone-0.125s-v2' ORDER BY created_at DESC LIMIT 1",(scenario,))
                     row=c.fetchone()
                     if row: return jsonify(row[0])
         except Exception: app.logger.warning('Run registry not available; using build-generated snapshot')

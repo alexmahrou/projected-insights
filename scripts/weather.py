@@ -81,7 +81,8 @@ def prepare_grid(ground,road,drains,target):
  (target/'weather-grid.json').write_text(json.dumps(meta,separators=(',',':')))
  return meta
 
-def replay(target,rain,scenario):
+SOLVER_VERSION="fv-manning-monotone-0.125s-v2"
+def replay(target,rain,scenario,dt=.125):
  start=time.monotonic();g=np.load(target/'weather-grid.npz');z=g['z'];valid=g['valid'];main=g['main']&valid
  # Rainfall runoff fraction on mixed surface (0.45) / paved (0.95); fixed screening assumptions
  runoff=.45+.5*g['cover']; drain=g['inlet']*SCENARIOS[scenario]; h=np.zeros_like(z)
@@ -89,19 +90,21 @@ def replay(target,rain,scenario):
  # 10ft finite-volume grid, diffusive Manning sheet flow; donor-limited flux
  east=valid[:,:-1]&valid[:,1:];north=valid[:-1]&valid[1:];edge=np.zeros_like(valid)
  edge[:,0]=valid[:,0];edge[:,-1]=valid[:,-1];edge[0]=valid[0];edge[-1]=valid[-1]
- n=.035-.02*g['cover'];dt=2.
+ n=.035-.02*g['cover']
  series=rain['frames']
  xx,yy=np.meshgrid(X0+(np.arange(NX)+.5)*DX,Y0+(np.arange(NY)+.5)*DX)
  lon,lat=INV.transform(xx+ORIGIN[0],yy+ORIGIN[1]);col=np.clip(np.floor((lon+105.02)/.01).astype(int),0,2);row=np.clip(np.floor((39.80-lat)/.01).astype(int),0,2);rain_cell=row*3+col
  for step,rf in enumerate(series):
   rate=float(rf['mmh']); field=np.asarray(rf['grid'])[rain_cell]; sub=int(120/dt)
-  for _ in range(sub):
+  for _ in range(sub if (np.any(field>0) or np.any(h>0)) else 0):
    added=field/304.8006096/3600*runoff*dt*valid;h+=added;input_v+=float(added.sum()*AREA)
    loss=np.minimum(h,drain*dt/AREA);h-=loss;removed+=float(loss.sum()*AREA)
    s=z+h; dd=s[:,:-1]-s[:,1:]; v=np.where(dd>=0,h[:,:-1],h[:,1:])
    qx=1.486*DX/((n[:,:-1]+n[:,1:])/2)*v**(5/3)*np.sqrt(np.abs(dd)/DX)*np.sign(dd)*east*dt/AREA
+   qx=np.sign(qx)*np.minimum(np.abs(qx),np.abs(dd)/8)
    dd=s[:-1]-s[1:];v=np.where(dd>=0,h[:-1],h[1:])
    qy=1.486*DX/((n[:-1]+n[1:])/2)*v**(5/3)*np.sqrt(np.abs(dd)/DX)*np.sign(dd)*north*dt/AREA
+   qy=np.sign(qy)*np.minimum(np.abs(qy),np.abs(dd)/8)
    outgoing=np.zeros_like(h);outgoing[:,:-1]+=np.maximum(qx,0);outgoing[:,1:]+=np.maximum(-qx,0);outgoing[:-1]+=np.maximum(qy,0);outgoing[1:]+=np.maximum(-qy,0)
    # Free outflow on surveyed domain edges (assumed 1% slope). No incoming off-domain catchment.
    qe=1.486*DX/n*h**(5/3)*.1*edge*dt/AREA;outgoing+=qe
@@ -117,9 +120,12 @@ def replay(target,rain,scenario):
  arr=np.stack(frames)
  grid_mm=np.where(valid,np.round(z*304.8006096),-2147483648).astype('<i4')
  # absolute ft converted to mm within int32
- result={'scenario':scenario,'capacity_cfs_per_inlet':SCENARIOS[scenario],'stats':stats,'max_road_depth_ft':round(float(hmax[main].max()),4),'mass_balance_residual_ft3':round(error,7),'seconds':round(time.monotonic()-start,2),'shape':[len(frames),NY,NX],'format':'uint16 little-endian mm; 65535 missing','grid_b64':base64.b64encode(gzip.compress(grid_mm.tobytes(),mtime=0)).decode(),'frames_b64':base64.b64encode(gzip.compress(arr.tobytes(),mtime=0)).decode(),'method':'2D mass-conserving donor-limited diffusive Manning flow, 2s timestep; nearest MRMS 0.01-degree grid cell radar forcing; no external inflow; current mapped inlets capped, no pipe/pump hydraulic model'}
+ result={'solver_version':SOLVER_VERSION,'timestep_seconds':dt,'grid_sha256':hashlib.sha256((target/'weather-grid.npz').read_bytes()).hexdigest(),'rain_sha256':hashlib.sha256(json.dumps(rain,sort_keys=True).encode()).hexdigest(),'scenario':scenario,'capacity_cfs_per_inlet':SCENARIOS[scenario],'stats':stats,'max_road_depth_ft':round(float(hmax[main].max()),4),'mass_balance_residual_ft3':round(error,7),'seconds':round(time.monotonic()-start,2),'shape':[len(frames),NY,NX],'format':'uint16 little-endian mm; 65535 missing','grid_b64':base64.b64encode(gzip.compress(grid_mm.tobytes(),mtime=0)).decode(),'frames_b64':base64.b64encode(gzip.compress(arr.tobytes(),mtime=0)).decode(),'method':'2D mass-conserving donor-limited diffusive Manning flow, 0.125s default timestep, face head equalization limiter and donor caps; nearest MRMS 0.01-degree grid cell radar forcing; no external inflow; current mapped inlets capped, no pipe/pump hydraulic model'}
  return result
 def save_runs(target,rain):
+ reference=replay(target,rain,'limited',dt=.25)
  for name in SCENARIOS:
-  result=replay(target,rain,name);print(name,result['max_road_depth_ft'],result['mass_balance_residual_ft3'],result['seconds'],flush=True)
+  result=replay(target,rain,name)
+  if name=='limited':
+   coarse=next(v for v in reference['stats'] if v['utc']=='2025-06-26T02:00:00Z');fine=next(v for v in result['stats'] if v['utc']=='2025-06-26T02:00:00Z');result['convergence']={'coarse_dt':.25,'fine_dt':.125,'coarse_event_depth_ft':coarse['road_max_ft'],'fine_event_depth_ft':fine['road_max_ft'],'difference_ft':round(abs(coarse['road_max_ft']-fine['road_max_ft']),4),'note':'One timestep comparison, not mesh or physical validation.'};assert result['convergence']['difference_ft']<.10, 'Time-step refinement exceeds screening tolerance';print(name,result['max_road_depth_ft'],result['mass_balance_residual_ft3'],result['seconds'],flush=True)
   (target/f'weather-{name}.json').write_text(json.dumps(result,separators=(',',':')))
