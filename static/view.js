@@ -132,12 +132,12 @@ if(!gapLayer){let p=[];for(let k=0;k<N;k++){let x=grid.x0+(k%grid.nx+.5)*grid.dx
 W.audit?.frame(i);drawHydro(i);if(!run.benchmark)inspection?.render(i,run.scenario);renderSkyline(stat.utc);renderRadarLoop(stat.utc);}
 function jumpEvent(){if(!W?.run)return;clearInterval(timer);timer=null;$('#playWeather').textContent='▶';let i=W.run.stats.findIndex(x=>x.utc==='2025-06-26T02:00:00Z');if(i>=0){$('#weatherSlider').value=i;renderFrame()}}
 function drawHydro(i){let svg=$('#hydroChart'),ns='http://www.w3.org/2000/svg',s=W.run.stats;svg.replaceChildren();
-const comp=W.audit?.comparison, matched=$('#chartMode').value==='matched'&&comp;
+const comp=W.audit?.comparison, matched=$('#chartMode').value==='matched'&&comp;const chosenUtc=s[i].utc;if(matched){s=comp.times.map((utc,j)=>({utc,mmh:comp.applied_rain_mm_h[j]}));i=Math.max(0,s.findIndex(a=>a.utc===chosenUtc))}
 const curves=matched?comp.curves:[{id:W.run.scenario,name:W.run.solver_version||'Selected replay',color:'#39e4d3',depth_ft:s.map(a=>a.road_max_ft)}];
 const max=Math.max(.25,...curves.flatMap(c=>c.depth_ft)),cap=Math.max(1,Math.ceil(max));
-let X=j=>55+j*570/(s.length-1),Y=v=>120-v*88/cap,R=v=>120-v*80/125;
+let X=j=>55+j*570/(s.length-1),Y=v=>120-v*88/cap,rainCap=Math.max(125,...s.map(a=>a.mmh)),R=v=>120-v*80/rainCap;
 function el(tag,atts,txt){let e=document.createElementNS(ns,tag);for(let[k,v]of Object.entries(atts))e.setAttribute(k,v);if(txt)e.textContent=txt;svg.append(e);return e}
-$('#chartLegend').textContent=matched?'Closed control • 10 ft • common forcing • not field forecast':'Active 3D replay • peak '+W.run.max_road_depth_ft.toFixed(2)+' ft';
+$('#chartLegend').textContent=matched?'Closed control • 10 ft • applied rain • not field forecast':'Active 3D replay • peak '+W.run.max_road_depth_ft.toFixed(2)+' ft';
 for(let val of [0,40,80,120]){el('line',{x1:55,x2:625,y1:R(val),y2:R(val),stroke:'#31504b'});el('text',{x:1,y:R(val)+4,fill:'#afc9c6','font-size':10},val+' mm/h')}
 for(let v=0;v<=cap;v++){el('text',{x:630,y:Y(v)+3,fill:'#afc9c6','font-size':10},v+' ft')}
 for(let j=0;j<s.length;j++)el('rect',{x:X(j)-3,y:R(s[j].mmh),width:6,height:120-R(s[j].mmh),fill:'#5577a9',opacity:.55});

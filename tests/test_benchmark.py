@@ -32,7 +32,8 @@ def test_three_way_control_and_native_flux():
  from scripts.benchmark_api import ROOT
  c=json.loads((ROOT/'static/model-control.json').read_text())
  assert len(c['times'])==61 and c['times'][29]=='2025-06-26T02:00:00Z'
- assert len(c['curves'])==3
+ assert len(c['curves'])==3 and len(c['applied_rain_mm_h'])==61
+ assert abs(sum(c['applied_rain_mm_h'])/30-29.22269847393)<1e-4
  for curve in c['curves']:
   replay=load_benchmark(curve['id'])
   assert replay['closed_control']

@@ -3,7 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 from PIL import Image
-import hashlib, io, json
+import hashlib, io, json, shutil
 from pathlib import Path
 
 ENDPOINT="https://mesonet.agron.iastate.edu/cgi-bin/wms/nexrad/n0q-t.cgi"
@@ -46,6 +46,14 @@ def source_frame(i):
 
 def prepare_radar(target,read):
     target=Path(target)
+    cached=Path(__file__).resolve().parents[1]/"data"/"radar"
+    expected="a7c2c8cb347d4c9a5bbee35cc5dd241bdf38917037051f2e0e8c3f0e36c5badc"
+    if (cached/"radar.webp").exists() and (cached/"radar.json").exists():
+        raw=(cached/"radar.webp").read_bytes(); meta=json.loads((cached/"radar.json").read_text())
+        if hashlib.sha256(raw).hexdigest()!=expected or meta.get("sprite_sha256")!=expected or meta.get("frames")!=[source_frame(i) for i in range(len(HASHES))]:
+            raise ValueError("Pinned radar cache integrity failure")
+        (target/"radar.webp").write_bytes(raw); shutil.copyfile(cached/"radar.json",target/"radar.json")
+        print("Pinned historical radar mosaic: 25 frames, SHA256 verified",flush=True); return
     def fetch(i):
         f=source_frame(i)
         raw=read(f['url'],1_000_000)
