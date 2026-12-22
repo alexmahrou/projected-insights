@@ -13,13 +13,13 @@ python scripts/compare_anuga.py fixtures/weather-grid.npz fixtures/weather-block
 ```
 The adapter asserts input hashes, checks a closed-box exact rainfall calculation (36 mm/h for 100 seconds = 1 mm), verifies cumulative rainfall input and water volume at every output frame. An uncapped DE1 run encountered a large nonphysical water-volume gain on wetting and was rejected; the capped configuration is an independent sensitivity experiment, not automatic validation.
  
-## DE0 completed result
-| Time MDT | Original max road depth | ANUGA max road depth |
-|---|---:|---:|
-| 20:00 (NOAA report) | 0.8448 ft | 0.5711 ft |
-| 21:02 | 2.6870 ft | 2.6723 ft |
+## Completed three-way comparison
+| Time MDT | Original max road depth | ANUGA DE0 | ANUGA DE1 (0.5 s timestep cap) |
+|---|---:|---:|---:|
+| 20:00 (NOAA report) | 0.8448 ft | 0.5711 ft | 0.4950 ft |
+| 21:02 | 2.6870 ft | 2.6723 ft | 2.6671 ft |
 
-At 21:02, the >=1 ft mainline footprint gives intersection-over-union 97.32% (11,200 vs 10,900 square feet); the highest-depth grid cell agrees exactly. At 20:00 deepest-cell locations differ about 81 ft. First modeled >=1 ft cell: 20:02 original, 20:04 ANUGA. Neither matches the 1–2 ft approximate report at 20:00. The ANUGA run's absolute residual across all 61 output times was <=1.23e-9 cubic meters; precipitation volume agrees within 0.00013 m³ (baseline stored rounded). The low-lying section is robust to engine choice; exact onset/time and depth are not measured validation. Later depths are unobserved. 
+Both completed ANUGA configurations agree with the original late-event footprint: at 21:02, the >=1 ft mainline footprint gives intersection-over-union 97.32% (11,200 vs 10,900 square feet); the highest-depth grid cell agrees exactly. At 20:00 deepest-cell locations differ about 81 ft. First modeled >=1 ft cell: 20:02 original, 20:04 ANUGA. None matches the 1–2 ft approximate report at 20:00. The ANUGA DE0 and capped DE1 runs' absolute residuals across all 61 output times were <=1.23e-9 and <=1.92e-8 cubic meters, respectively; precipitation volume agrees within 0.00013 m³ (baseline stored rounded). The low-lying section is robust to engine choice; exact onset/time and depth are not measured validation. Later depths are unobserved. 
 The benchmark does not establish adequacy of input terrain, bridge interpolation, inlet capacity, choice of domain or rainfall forcing. Next: refine grid/terrain and include upstream catchments, actual conveyance/pump data and independent depth observations; run published benchmarks (e.g. UK EA Test 8A/8B) and compare a HEC-RAS 2D project before operational acceptance.
  
 - [ANUGA technical documentation](https://anuga.readthedocs.io/en/latest/mathematical_background.html)
