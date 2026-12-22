@@ -189,6 +189,27 @@ def weather_run(scenario):
         except Exception: app.logger.warning('Run registry not available; using build-generated snapshot')
     snapshot['runner']='Render build snapshot'
     return jsonify(snapshot)
+@app.get("/api/weather/decision")
+def weather_decision():
+    """Read-only screening from compatible persisted runs; does not launch jobs."""
+    import hashlib
+    from scripts.decision import decision, ORDER
+    try:
+        grid_path=FIXTURES/"weather-grid.npz"
+        grid=json.loads((FIXTURES/"weather-grid.json").read_text())
+        grid_hash=hashlib.sha256(grid_path.read_bytes()).hexdigest()
+        runs={}
+        for scenario in ORDER:
+            response=weather_run(scenario)
+            if not hasattr(response,"get_json"): raise ValueError("Scenario unavailable")
+            runs[scenario]=response.get_json()
+        with np.load(grid_path) as arrays:
+            output=decision(grid,runs,arrays,grid_hash)
+        return jsonify(output)
+    except Exception:
+        app.logger.exception("Inspection screening unavailable")
+        return jsonify(error="Comparable replay data unavailable; no inspection shortlist generated."),503
+
 @app.get("/api/weather/runs")
 def weather_runs():
     out=[]
@@ -204,4 +225,5 @@ def weather_runs():
     return jsonify(out)
 if __name__=="__main__":
     app.run(host="127.0.0.1",port=int(os.getenv("PORT","10000")),debug=False)
+
 

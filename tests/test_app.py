@@ -40,6 +40,22 @@ class WeatherTests(unittest.TestCase):
             self.assertTrue(all(v['stored_ft3']>=0 for v in r['stats']))
             event=next(v for v in r['stats'] if v['utc']=='2025-06-26T02:00:00Z')
             self.assertGreater(event['road_max_ft'],0)
+class DecisionEndpointTests(unittest.TestCase):
+    def test_persisted_comparison(self):
+        c=app.app.test_client()
+        q=c.get('/api/weather/decision')
+        self.assertEqual(q.status_code,200,q.get_json())
+        d=q.get_json()
+        self.assertEqual(d['event_index'],29)
+        self.assertEqual(d['scenario_order'],['blocked','limited','open'])
+        self.assertGreater(len(d['shortlist']['features']),0)
+        self.assertEqual(d['shortlist']['features'][0]['properties']['rank'],1)
+        for feat in d['shortlist']['features']:
+            lon,lat=feat['geometry']['coordinates']
+            self.assertTrue(-105.02<lon<-105.0 and 39.77<lat<39.80)
+            p=feat['properties']
+            self.assertLessEqual(p['inferred_exposed_cells'],p['exposed_cells_any_scenario'])
+            self.assertEqual(len(p['limited']['frame_depth_ft']),61)
 class RegionalContextTests(unittest.TestCase):
     def test_context_contract(self):
         import base64
@@ -103,4 +119,5 @@ class ImageryTests(unittest.TestCase):
             self.assertIn(b'0.125 s',r.data)
             self.assertIn(b'NAIP',r.data)
 if __name__=='__main__': unittest.main()
+
 
