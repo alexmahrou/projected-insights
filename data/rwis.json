@@ -1,0 +1,105 @@
+{
+  "station": "CO220",
+  "network": "CO_RWIS",
+  "station_name": "070E27305RWS1RHS at N Pecos St",
+  "source": "Iowa Environmental Mesonet RWIS archive (NOAA MADIS source)",
+  "station_url": "https://mesonet.agron.iastate.edu/sites/site.php?network=CO_RWIS&station=CO220",
+  "download_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/rwis.py?network=CO_RWIS&stations=CO220&year1=2025&month1=6&day1=25&hour1=23&minute1=0&year2=2025&month2=6&day2=26&hour2=3&minute2=0&tz=Etc%2FUTC&what=txt&delim=comma&gis=no&vars=tmpf&vars=tfs0_text&vars=tfs1_text",
+  "observations": [
+    {
+      "utc": "2025-06-25T23:06:00Z",
+      "temperature_f": 81.68,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-25T23:17:00Z",
+      "temperature_f": 83.3,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-25T23:37:00Z",
+      "temperature_f": 83.12,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-25T23:47:00Z",
+      "temperature_f": 81.68,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T00:18:00Z",
+      "temperature_f": 81.86,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T00:28:00Z",
+      "temperature_f": 81.68,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T00:38:00Z",
+      "temperature_f": 81.5,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T00:48:00Z",
+      "temperature_f": 80.06,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T00:59:00Z",
+      "temperature_f": 79.16,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T01:09:00Z",
+      "temperature_f": 78.62,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T01:19:00Z",
+      "temperature_f": 77.54,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T01:29:00Z",
+      "temperature_f": 76.82,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T01:39:00Z",
+      "temperature_f": 76.46,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T01:50:00Z",
+      "temperature_f": 72.5,
+      "pavement_status": "Dry"
+    },
+    {
+      "utc": "2025-06-26T02:10:00Z",
+      "temperature_f": 53.24,
+      "pavement_status": "Wet"
+    },
+    {
+      "utc": "2025-06-26T02:20:00Z",
+      "temperature_f": 55.22,
+      "pavement_status": null
+    },
+    {
+      "utc": "2025-06-26T02:41:00Z",
+      "temperature_f": 57.38,
+      "pavement_status": null
+    },
+    {
+      "utc": "2025-06-26T02:51:00Z",
+      "temperature_f": 58.28,
+      "pavement_status": null
+    }
+  ],
+  "raw_rows": 21,
+  "duplicate_timestamps_omitted": 3,
+  "raw_csv_sha256": "699c06dd87ce4d028b15ad06286a04b9c79c0814431d4b83eefbd5523d67350b",
+  "sensor": "tfs0_text road surface condition; tmpf air temperature F",
+  "limits": "Point observation, location proxy; not surveyed water depth or flood footprint. No interpolation across missing readings. No observation between 19:50 and 20:10 MDT; status wet first observed 20:10."
+}

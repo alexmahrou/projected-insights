@@ -43,6 +43,12 @@ def build():
     build_pecos(target,read,cats)
     from imagery import prepare_imagery
     prepare_imagery(target,read)
+    try:
+        from context import build_context
+        build_context(target,read)
+    except Exception as e:
+        print("Regional context unavailable; measured twin unaffected:",type(e).__name__,str(e)[:160],flush=True)
+        (target/"weather-context.json").write_text(json.dumps({"available":False,"message":"Regional context temporarily unavailable"}))
     (target/'catalog.json').write_text(json.dumps(cats,indent=2))
     vendor=ROOT/'static'/'vendor';vendor.mkdir(exist_ok=True)
     for name,sub,sha in [('three.module.js','build/three.module.js','0a3368c165eea773490aec7b77c22de70e3eac288503409256fdbf4d12578416'),('OrbitControls.js','examples/jsm/controls/OrbitControls.js','80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e'),('THREE-LICENSE.txt','LICENSE','4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454')]:

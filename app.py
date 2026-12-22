@@ -133,6 +133,14 @@ def weather_ortho():
     path=FIXTURES/"weather-ortho.jpg"
     if not path.exists(): return jsonify(error="Orthophoto unavailable"),404
     return send_file(path,mimetype="image/jpeg")
+@app.get("/api/weather/context")
+def weather_context():
+    path=FIXTURES/"weather-context.json"
+    if not path.exists(): return jsonify(available=False),200
+    return send_file(path,mimetype="application/json")
+@app.get("/api/weather/rwis")
+def weather_rwis():
+    return send_file(Path(__file__).parent/"data"/"rwis.json",mimetype="application/json")
 @app.get("/api/weather/ortho-info")
 def weather_ortho_info():
     return send_file(FIXTURES/"weather-ortho.json",mimetype="application/json")

@@ -40,6 +40,33 @@ class WeatherTests(unittest.TestCase):
             self.assertTrue(all(v['stored_ft3']>=0 for v in r['stats']))
             event=next(v for v in r['stats'] if v['utc']=='2025-06-26T02:00:00Z')
             self.assertGreater(event['road_max_ft'],0)
+class RegionalContextTests(unittest.TestCase):
+    def test_context_contract(self):
+        import base64
+        c=app.app.test_client()
+        with c.get('/api/weather/context') as response:
+            self.assertEqual(response.status_code,200)
+            q=response.json
+            if not q.get('available'):self.skipTest('Optional regional source unavailable')
+            self.assertEqual(q['crs'],6430)
+            self.assertEqual(q['display_resolution_ft'],40)
+            self.assertGreater(q['building_counts']['roofparts_rendered'],5000)
+            self.assertGreater(q['road_features'],400)
+            for k in ['terrain','roof_mesh','wall_mesh','roads']:
+                a=np.frombuffer(gzip.decompress(base64.b64decode(q[k]['positions_gzip_b64'])),dtype='<f4').reshape(-1,3)
+                self.assertEqual(len(a),q[k]['vertices'])
+                self.assertTrue(np.isfinite(a).all())
+class RwisTests(unittest.TestCase):
+    def test_independent_road_sensor(self):
+        c=app.app.test_client()
+        with c.get('/api/weather/rwis') as r:
+            self.assertEqual(r.status_code,200)
+            q=r.json
+            self.assertEqual(q['station'],'CO220')
+            samples={x['utc']:x for x in q['observations']}
+            self.assertEqual(samples['2025-06-26T01:50:00Z']['pavement_status'],'Dry')
+            self.assertEqual(samples['2025-06-26T02:10:00Z']['pavement_status'],'Wet')
+            self.assertNotIn('2025-06-26T02:00:00Z',samples)
 class ImageryTests(unittest.TestCase):
     def test_orthophoto_contract(self):
         import hashlib
