@@ -10,16 +10,16 @@ function dispose(o){if(!o)return;o.traverse(v=>{v.geometry?.dispose();v.material
 function makeLabel(text,color){
  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;const cx=canvas.getContext('2d');
  cx.fillStyle='#112624';cx.fillRect(6,6,500,116);cx.strokeStyle=color;cx.lineWidth=4;cx.strokeRect(6,6,500,116);cx.font='bold 42px system-ui';cx.fillStyle=color;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(text,256,64);const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
- const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,depthWrite:false}));s.scale.set(90,22,1);return s
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,depthWrite:false}));s.scale.set(39,10,1);s.renderOrder=30;return s
 }
 const isOpen=k=>k==='hec-native-open'||k==='hec-candidate-open';
 export class SpatialAudit{
  constructor(w,scene,focus){this.w=w;this.scene=scene;this.focus=focus;this.root=new THREE.Group();scene.add(this.root);this.control=new THREE.Group();this.root.add(this.control);this.boundaries=new THREE.Group();this.root.add(this.boundaries);this.flows=new THREE.Group();this.root.add(this.flows);this.basins=new THREE.Group();this.root.add(this.basins);
   const z0=w.meta.origin[2],x=CONTROL.x, y=-CONTROL.y;
-  const mark=new THREE.Mesh(new THREE.SphereGeometry(2.3,12,10),new THREE.MeshBasicMaterial({color:COLORS.benchmark,depthTest:false}));mark.position.set(x,CONTROL.z-z0,y);this.control.add(mark);
-  for(const [z,c] of [[CONTROL.nearNative,COLORS.native],[CONTROL.nearCandidate,COLORS.candidate]]){const m=new THREE.Mesh(new THREE.SphereGeometry(.85,10,8),new THREE.MeshBasicMaterial({color:c,depthTest:false}));m.position.set(x,z-z0,y);this.control.add(m)}
-  this.control.add(lineObj([x,CONTROL.nearNative-z0,y,x,CONTROL.z-z0+27,y],COLORS.benchmark,.9));
-  const label=makeLabel('491B  |  5254.61 ft',COLORS.benchmark);label.position.set(x,CONTROL.z-z0+27,y);this.control.add(label);
+  const mark=new THREE.Mesh(new THREE.SphereGeometry(2.3,12,10),new THREE.MeshBasicMaterial({color:COLORS.benchmark,depthTest:false}));mark.renderOrder=31;mark.position.set(x,CONTROL.z-z0,y);this.control.add(mark);
+  for(const [z,c] of [[CONTROL.nearNative,COLORS.native],[CONTROL.nearCandidate,COLORS.candidate]]){const m=new THREE.Mesh(new THREE.SphereGeometry(.85,10,8),new THREE.MeshBasicMaterial({color:c,depthTest:false}));m.renderOrder=31;m.position.set(x,z-z0,y);this.control.add(m)}
+  this.control.add(lineObj([x,CONTROL.nearNative-z0,y,x,CONTROL.z-z0+18,y],COLORS.benchmark,.9));
+  const label=makeLabel('491B  |  5254.61 ft',COLORS.benchmark);label.position.set(x,CONTROL.z-z0+18,y);this.control.add(label);
   this.control.visible=$('#controlToggle').checked;
   $('#controlToggle').onchange=e=>this.control.visible=e.target.checked;
   $('#focusControl').onclick=()=>{this.control.visible=true;$('#controlToggle').checked=true;focus(new THREE.Vector3(x,CONTROL.z-z0,y))};
@@ -30,7 +30,7 @@ export class SpatialAudit{
  }
  async load(){
   try{const r=await fetch('/static/flow-audit.json.gz');if(!r.ok)throw Error('flow archive unavailable');
-   const bytes=await r.arrayBuffer();const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));const data=await new Response(stream).json();if(this.dead)return;this.data=data;this.refresh();}catch(e){if(!this.dead)$('#flowReadout').textContent='Native face-flow archive unavailable.'}
+   const bytes=await r.arrayBuffer(),head=new Uint8Array(bytes);const data=head[0]===31&&head[1]===139?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json():JSON.parse(new TextDecoder().decode(bytes));if(this.dead)return;this.data=data;this.refresh();}catch(e){if(!this.dead){this.flowFailed=true;$('#flowReadout').textContent='Native face-flow archive unavailable.'}}
   try{const r=await fetch('/static/model-control.json');if(!r.ok)throw Error('control comparison unavailable');const data=await r.json();if(this.dead)return;this.comparison=data;this.onChart?.()}catch(e){if(!this.dead)$('#chartLegend').textContent='Matched comparison unavailable; displaying selected replay.'}
  }
  ground(x,y){const {grid,z,meta}=this.w; if(!z)return null;let a=Math.floor((x-grid.x0)/grid.dx),b=Math.floor((y-grid.y0)/grid.dx);if(a<0||a>=grid.nx||b<0||b>=grid.ny)return null;const h=z[b*grid.nx+a];return h===-2147483648?null:h/304.8006096-meta.origin[2]+.75}
@@ -42,7 +42,7 @@ export class SpatialAudit{
   const avg=(stat.received_ft3-(i?this.w.run.stats[i-1].received_ft3:0))/120;
   $('#rainInput').textContent=avg.toFixed(1)+' cfs';$('#upstreamInput').textContent='0 cfs (assumed)';
   dispose(this.flows);this.flows=new THREE.Group();this.root.add(this.flows);dispose(this.boundaries);this.boundaries=new THREE.Group();this.root.add(this.boundaries);
-  if(isOpen(key)&&!flow){$('#flowReadout').textContent='Loading native face-flow archive…';$('#flowOut').textContent='—';$('#edgeRates').textContent='';return}
+  if(isOpen(key)&&!flow){$('#flowReadout').textContent=this.flowFailed?'Native face-flow archive unavailable.':'Loading native face-flow archive…';$('#flowOut').textContent='—';$('#edgeRates').textContent='';return}
   if(!flow){$('#flowOut').textContent=this.w.run.closed_control?'0 cfs (closed edges)':stat.boundary_ft3!=null?((stat.boundary_ft3-(i?this.w.run.stats[i-1].boundary_ft3:0))/120).toFixed(1)+' cfs avg.':'—';
    $('#flowReadout').textContent=this.w.run.closed_control?'Closed-control case: no boundary discharge. Native open-edge face vectors are available on the HEC-RAS open-edge replays.': 'Original screening: aggregate assumed drainage/outflow only. Select native HEC-RAS open-edge replay for face-resolved velocity and discharge.';$('#edgeRates').textContent='';return}
   const rates=flow.edges.map(a=>a[2][i+1]);$('#flowOut').textContent=rates.reduce((x,y)=>x+y,0).toFixed(1)+' cfs';$('#edgeRates').textContent=flow.edges.map((e,j)=>['South','East','North','West'][j]+' '+rates[j].toFixed(1)).join(' · ');
