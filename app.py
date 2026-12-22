@@ -125,6 +125,17 @@ def api_points(i):
     except Exception:
         app.logger.exception("Tile could not be decoded")
         return jsonify(error="Point cloud unavailable"),503
+@app.get("/methods")
+def methods():
+    return app.send_static_file("methods.html")
+@app.get("/api/weather/ortho")
+def weather_ortho():
+    path=FIXTURES/"weather-ortho.jpg"
+    if not path.exists(): return jsonify(error="Orthophoto unavailable"),404
+    return send_file(path,mimetype="image/jpeg")
+@app.get("/api/weather/ortho-info")
+def weather_ortho_info():
+    return send_file(FIXTURES/"weather-ortho.json",mimetype="application/json")
 @app.get("/api/weather/grid")
 def weather_grid():
     return send_file(FIXTURES/'weather-grid.json',mimetype='application/json')
@@ -135,20 +146,31 @@ def weather_rain():
 def weather_run(scenario):
     if scenario not in ('blocked','limited','open'):
         return jsonify(error="Unknown scenario"),404
+    path=FIXTURES/f'weather-{scenario}.json'
+    if not path.exists():return jsonify(error="Replay not ready"),503
+    snapshot=json.loads(path.read_text())
     uri=os.getenv("DATABASE_URL")
     if uri:
         try:
             import psycopg
             with psycopg.connect(uri,connect_timeout=3) as conn:
                 with conn.cursor() as c:
-                    c.execute("SELECT payload FROM weather_runs WHERE scenario=%s AND payload->>'solver_version'='fv-manning-monotone-0.125s-v2' ORDER BY created_at DESC LIMIT 1",(scenario,))
+                    c.execute("""
+                    SELECT payload FROM weather_runs WHERE scenario=%s AND payload->>'solver_version'=%s
+                      AND payload->>'grid_sha256'=%s AND payload->>'rain_sha256'=%s
+                    ORDER BY (payload->>'runner'='Render Workflows') DESC, created_at DESC LIMIT 1
+                    """,(scenario,snapshot["solver_version"],snapshot["grid_sha256"],snapshot["rain_sha256"]))
                     row=c.fetchone()
-                    if row: return jsonify(row[0])
+                    if row:
+                        result=row[0]
+                        # Preserve independent build timestep check for the same solver and input hashes.
+                        if snapshot.get('convergence') and not result.get('convergence'):
+                            result['convergence']=snapshot['convergence']
+                            result['convergence']['source']='Identical-input build refinement test'
+                        return jsonify(result)
         except Exception: app.logger.warning('Run registry not available; using build-generated snapshot')
-    path=FIXTURES/f'weather-{scenario}.json'
-    if not path.exists():return jsonify(error="Replay not ready"),503
-    result=json.loads(path.read_text());result['runner']='Render build snapshot'
-    return jsonify(result)
+    snapshot['runner']='Render build snapshot'
+    return jsonify(snapshot)
 @app.get("/api/weather/runs")
 def weather_runs():
     out=[]
@@ -164,3 +186,4 @@ def weather_runs():
     return jsonify(out)
 if __name__=="__main__":
     app.run(host="127.0.0.1",port=int(os.getenv("PORT","10000")),debug=False)
+

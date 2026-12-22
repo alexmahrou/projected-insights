@@ -40,4 +40,23 @@ class WeatherTests(unittest.TestCase):
             self.assertTrue(all(v['stored_ft3']>=0 for v in r['stats']))
             event=next(v for v in r['stats'] if v['utc']=='2025-06-26T02:00:00Z')
             self.assertGreater(event['road_max_ft'],0)
+class ImageryTests(unittest.TestCase):
+    def test_orthophoto_contract(self):
+        import hashlib
+        c=app.app.test_client()
+        with c.get('/api/weather/ortho-info') as r:
+            self.assertEqual(r.status_code,200)
+            m=r.json
+            self.assertEqual(m['epsg'],6430)
+            self.assertEqual(m['bbox'],[3138000,1163780,3139600,1164700])
+            self.assertEqual(m['acquired'],'2023-09-25')
+        if m['available']:
+            with c.get('/api/weather/ortho') as r:
+                self.assertEqual(r.status_code,200)
+                self.assertEqual(hashlib.sha256(r.data).hexdigest(),m['jpeg_sha256'])
+        with c.get('/methods') as r:
+            self.assertEqual(r.status_code,200)
+            self.assertIn(b'0.125 s',r.data)
+            self.assertIn(b'NAIP',r.data)
 if __name__=='__main__': unittest.main()
+
